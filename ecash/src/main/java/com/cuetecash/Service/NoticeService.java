@@ -1,0 +1,59 @@
+package com.cuetecash.Service;
+
+import com.cuetecash.dto.NoticeRequestDto;
+import com.cuetecash.model.Admin;
+import com.cuetecash.model.Notice;
+import com.cuetecash.model.User;
+import com.cuetecash.repository.AdminRepository;
+import com.cuetecash.repository.NoticeRepository;
+import com.cuetecash.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+@Service
+public class NoticeService {
+
+    @Autowired
+    private NoticeRepository noticeRepository;
+    
+    @Autowired
+    private AdminRepository adminRepository;
+    
+    @Autowired
+    private UserRepository userRepository;
+
+    public Notice createNotice(NoticeRequestDto noticeDto, String adminEmail) {
+        User adminUser = userRepository.findByEmail(adminEmail)
+                .orElseThrow(() -> new RuntimeException("Admin not found"));
+        
+        Admin admin = adminRepository.findByUser(adminUser)
+                .orElseThrow(() -> new RuntimeException("Admin profile not found"));
+
+        Notice notice = new Notice();
+        notice.setTitle(noticeDto.getTitle());
+        notice.setContent(noticeDto.getContent());
+        notice.setNoticeType(noticeDto.getNoticeType());
+        notice.setAdmin(admin);
+        
+        // Parse date or use current time
+        if (noticeDto.getPostedAt() != null && !noticeDto.getPostedAt().isEmpty()) {
+            try {
+                notice.setPostedAt(LocalDateTime.parse(noticeDto.getPostedAt() + "T00:00:00"));
+            } catch (Exception e) {
+                notice.setPostedAt(LocalDateTime.now());
+            }
+        } else {
+            notice.setPostedAt(LocalDateTime.now());
+        }
+
+        return noticeRepository.save(notice);
+    }
+
+    public List<Notice> getAllNotices() {
+        return noticeRepository.findAllByOrderByPostedAtDesc();
+    }
+}

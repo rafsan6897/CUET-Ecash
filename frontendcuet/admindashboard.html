@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET eCash - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .tab-active {
+            border-bottom: 2px solid #ef4444;
+            color: #ef4444;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col bg-green-100">
+    <header class="bg-green-200 shadow-sm py-4 px-6 flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center">
+            <div class="bg-red-100 rounded-full p-2 mr-3">
+                <i class="fas fa-university text-red-600"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-gray-800 font-semibold text-lg">CUET eCash</span>
+                <span class="text-gray-500 text-sm">Admin Dashboard</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-user-circle text-gray-500 text-xl"></i>
+                <div class="flex flex-col text-right">
+                    <span class="text-gray-800 font-medium">Md. Rezaul Karim</span>
+                    <span class="text-red-600 text-xs bg-red-100 px-2 py-0.5 rounded-full self-end">Admin</span>
+                </div>
+            </div>
+            <a href="#" class="flex items-center space-x-1 cursor-pointer text-gray-500 hover:text-gray-700">
+                <i class="logout fas fa-sign-out-alt text-xl"></i>
+                <span class="logout text-sm">Logout</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow p-6 overflow-y-auto " >
+        <div class="max-w-7xl mx-auto ">
+            <nav class="justify-between rounded-xl shadow-sm mb-6 flex overflow-x-auto p-2 bg-green-200">
+                <a href="#" class=" admin-tab bg-blue-100   shadow-2xl border-2 flex-shrink-0 text-center py-3 px-4 rounded-lg text-blue-gray-700 hover:bg-blue-200 transition duration-200 ease-in-out tab-active" data-section="adminOverview">
+                    <i class="fas fa-tachometer-alt mr-2"></i> Overview
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100  shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200 transition duration-200 ease-in-out" data-section="addSemesterFees">
+                    <i class="fas fa-plus mr-2"></i> Add Semester Fees
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100 shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200  transition duration-200 ease-in-out  " data-section="addHallFees">
+                    <i class="fas fa-plus mr-2"></i> Add Hall Fees
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100 shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200 transition duration-200 ease-in-out" data-section="postNotice">
+                    <i class="fas fa-bullhorn mr-2"></i> Post Notice
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100 shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200 transition duration-200 ease-in-out" data-section="manageNotices">
+                    <i class="fas fa-edit mr-2"></i> Manage Notices
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100 shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200 transition duration-200 ease-in-out" data-section="viewAllPayments">
+                    <i class="fas fa-money-check-alt mr-2"></i> View All Payments
+                </a>
+                <a href="#" class=" admin-tab bg-blue-100 shadow-2xl border-2  flex-shrink-0 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-blue-200 transition duration-200 ease-in-out" data-section="manageUsers">
+                    <i class="fas fa-users mr-2"></i> Manage Users
+                </a>
+            </nav>
+
+            <div id="adminOverview" class="admin-section bg-indigo-100 rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="bg-red-100 rounded-full p-3">
+                        <i class="fas fa-user-shield text-red-600 text-xl"></i>
+                    </div>
+                    <div class="bg-indigo-100 ">
+                        <h2 class="text-xl font-semibold text-gray-800">Md. Rezaul Karim</h2>
+                        <p class="text-gray-600">Admin Dashboard</p>
+                    </div>
+                </div>
+                <!-- <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-blue-50 rounded-xl p-4 flex flex-col space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <i class="fas fa-users text-blue-600 text-2xl"></i>
+                            <p class="text-sm font-semibold text-blue-600">Total Students</p>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">1,250</p>
+                    </div>
+                    <div class="bg-green-50 rounded-xl p-4 flex flex-col space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <i class="fas fa-credit-card text-green-600 text-2xl"></i>
+                            <p class="text-sm font-semibold text-green-600">Total Payments</p>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">3,840</p>
+                    </div>
+                    <div class="bg-yellow-50 rounded-xl p-4 flex flex-col space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <i class="fas fa-hourglass-half text-yellow-600 text-2xl"></i>
+                            <p class="text-sm font-semibold text-yellow-600">Pending Approvals</p>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">15</p>
+                    </div> -->
+                    <!-- <div class="bg-purple-50 rounded-xl p-4 flex flex-col space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <i class="fas fa-hand-holding-usd text-purple-600 text-2xl"></i>
+                            <p class="text-sm font-semibold text-purple-600">Total Revenue</p>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-900">৳12.5M</p>
+                    </div>
+                </div> -->
+
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Actions</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    
+              <button class="bg--100 rounded-xl p-6 flex flex-col items-center space-y-2 text-center  hover:bg-gray-50 transition-all duration-200 group shadow-md " onclick="switchAdminSection('addSemesterFees')">
+                        <div class="bg-blue-100 text-blue-600 p-3 rounded-full group-hover:bg-blue-200 transition-all duration-200">
+                            <i class="fas fa-calendar-alt text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-blue-600 transition-all duration-200">Add Semester Fees</h4>
+                        <p class="text-sm text-gray-600">Set fee structure for semesters</p>
+                    </button>
+                    
+                    
+                    <button class="bg-green-200 rounded-xl p-6 flex flex-col items-center space-y-2 text-center hover:bg-gray-50 transition-all duration-200 group shadow-md" onclick="switchAdminSection('addHallFees')">
+                        <div class="bg-green-100 text-green-600 p-3 rounded-full group-hover:bg-green-200 transition-all duration-200">
+                            <i class="fas fa-building text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-green-600 transition-all duration-200">Add Hall Fees</h4>
+                        <p class="text-sm text-gray-600">Set fee structure for halls</p>
+                    </button>
+                    <button class="bg-orange-100 rounded-xl p-6 flex flex-col items-center space-y-2 text-center hover:bg-gray-50 transition-all duration-200 group shadow-md" onclick="switchAdminSection('postNotice')">
+                        <div class="bg-orange-100 text-orange-600 p-3 rounded-full group-hover:bg-orange-200 transition-all duration-200">
+                            <i class="fas fa-bullhorn text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-orange-600 transition-all duration-200">Post Notice</h4>
+                        <p class="text-sm text-gray-600">Create new announcements</p>
+                    </button>
+                    <button class="bg-purple-100 rounded-xl p-6 flex flex-col items-center space-y-2 text-center hover:bg-gray-50 transition-all duration-200 group shadow-md" onclick="switchAdminSection('manageNotices')">
+                        <div class="bg-purple-100 text-purple-600 p-3 rounded-full group-hover:bg-purple-200 transition-all duration-200">
+                            <i class="fas fa-edit text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-purple-600 transition-all duration-200">Manage Notices</h4>
+                        <p class="text-sm text-gray-600">Edit or delete notices</p>
+                    </button>
+                    <button class="bg-yellow-100 rounded-xl p-6 flex flex-col items-center space-y-2 text-center hover:bg-gray-50 transition-all duration-200 group shadow-md" onclick="switchAdminSection('viewAllPayments')">
+                        <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full group-hover:bg-yellow-200 transition-all duration-200">
+                            <i class="fas fa-money-check-alt text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-yellow-600 transition-all duration-200">View All Payments</h4>
+                        <p class="text-sm text-gray-600">Monitor payment history</p>
+                    </button>
+                    <button class="bg-red-100 rounded-xl p-6 flex flex-col items-center space-y-2 text-center hover:bg-gray-50 transition-all duration-200 group shadow-md" onclick="switchAdminSection('manageUsers')">
+                        <div class="bg-red-100 text-red-600 p-3 rounded-full group-hover:bg-red-200 transition-all duration-200">
+                            <i class="fas fa-users-cog text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-800 group-hover:text-red-600 transition-all duration-200">Manage Users</h4>
+                        <p class="text-sm text-gray-600">Add officers and manage accounts</p>
+                    </button>
+                </div>
+            </div>
+
+            <div id="addSemesterFees" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-blue-100 rounded-full p-2">
+                        <i class="fas fa-plus text-blue-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Add Semester Fee Structure</h2>
+                </div>
+                <form id="add-semester-fee-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="batch" class="block text-sm font-medium text-gray-700 mb-1">Batch Number</label>
+                        <select id="batch" name="batch" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            <option value="">Select Batch</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="semester" class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+                        <select id="semester" name="semester" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            <option value="">Select Semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                        <select id="department" name="department" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science and Engineering</option>
+                            <option value="EEE">Electrical and Electronic Engineering</option>
+                            <option value="ME">Mechanical Engineering</option>
+                            <option value="CE">Civil Engineering</option>
+                            <option value="BME">Biomedical Engineering</option>
+                            <option value="WRE">Water Resources Engineering</option>
+                            <option value="PME">Petroleum and Mining Engineering</option>
+                            <option value="ARCH">Architecture (Department of Architecture)</option>
+                            <option value="MME">Materials and Metallurgical Engineering</option>
+                            <option value="URP">Urban and Regional Planning (Department of Urban & Regional Planning)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Semester Fee (৳)</label>
+                        <input type="number" id="amount" name="amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="e.g., 8000">
+                    </div>
+                    <div>
+                        <label for="lateFine" class="block text-sm font-medium text-gray-700 mb-1">Late Fine (৳)</label>
+                        <input type="number" id="lateFine" name="lateFine" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="e.g., 500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="deadline" class="block text-sm font-medium text-gray-700 mb-1">Payment Deadline</label>
+                        <input type="date" id="deadline" name="deadline" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                    </div>
+                    <div class="md:col-span-2 mt-4">
+                        <button type="submit" class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            Save Semester Fee
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="addHallFees" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-green-100 rounded-full p-2">
+                        <i class="fas fa-plus text-green-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Add Hall Fee Structure</h2>
+                </div>
+                <div class="bg-green-100 text-green-700 p-4 rounded-md mb-6 flex items-center">
+                    <i class="fas fa-check-circle mr-3"></i>
+                    Hall fee structure created successfully!
+                </div>
+                <form  id="add-hall-fee-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label for="hallId" class="block text-sm font-medium text-gray-700 mb-1">Hall Name</label>
+                        <select id="hallId" name="hallId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                            <option value="">Select Hall</option>
+                            <option value="1">Dr. Qudrat-e-Khuda Hall</option>
+                            <option value="2">Shahid Tareq Hall</option>
+                
+                        </select>
+                    </div>
+                    <div>
+                        <label for="batch" class="block text-sm font-medium text-gray-700 mb-1">Batch</label>
+                        <select id="batch" name="batch" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                            <option value="">Select Batch</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="semester" class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+                        <select id="semester" name="semester" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                            <option value="">Select Semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="amount" class="block text-sm font-medium text-gray-700 mb-1">Hall Fee (৳)</label>
+                        <input type="number" id="amount" name="amount" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" placeholder="e.g., 1200">
+                    </div>
+                    <div>
+                        <label for="lateFine" class="block text-sm font-medium text-gray-700 mb-1">Late Fine (৳)</label>
+                        <input type="number" id="lateFine" name="lateFine" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" placeholder="e.g., 200">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="deadline" class="block text-sm font-medium text-gray-700 mb-1">Payment Deadline</label>
+                        <input type="date" id="deadline" name="deadline" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                    </div>
+                    <div class="md:col-span-2 mt-4">
+                        <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                            Save Hall Fee
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="postNotice" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-orange-100 rounded-full p-2">
+                        <i class="fas fa-bullhorn text-orange-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Post New Notice</h2>
+                </div>
+                <form id="post-notice-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="postedAt" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="postedAt" name="postedAt" value="2025-07-27" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm">
+                    </div>
+                    <div>
+                        <label for="noticeType" class="block text-sm font-medium text-gray-700 mb-1">Notice Type</label>
+                        <select id="noticeType" name="noticeType" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm">
+                            <option value="">Select Type</option>
+                            <option value="general">General</option>
+                            <option value="fee">Fee</option>
+                            <option value="exam">Exam</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="title" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                        <input type="text" id="title" name="title" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm" placeholder="Enter notice title">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="content" class="block text-sm font-medium text-gray-700 mb-1">Content</label>
+                        <textarea id="content" name="content" rows="6" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-orange-500 focus:border-orange-500 sm:text-sm" placeholder="Enter notice content..."></textarea>
+                    </div>
+                    <div class="md:col-span-2 mt-4">
+                        <button type="submit" class="w-full py-2 px-4 bg-orange-600 text-white font-semibold rounded-md shadow-sm hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                            Post Notice
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="manageNotices" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-purple-100 rounded-full p-2">
+                        <i class="fas fa-edit text-purple-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">Manage Notices</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Notice ID</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N1753644307271</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-27</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">General</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Welcome</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-09</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Fee</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Fee deadline extended</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-06-15</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Exam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Exam clearance requirements</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="viewAllPayments" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="bg-yellow-100 rounded-full p-2">
+                        <i class="fas fa-money-check-alt text-yellow-600"></i>
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-800">All Payments History</h2>
+                </div>
+                <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
+                    <div class="flex items-center text-gray-600 space-x-2">
+                        <span>Showing 3 payments • Total: ৳9,700</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <input type="text" placeholder="Search by name, roll, or TxID..." class="px-3 py-2 border border-gray-300 rounded-md text-sm">
+                        <select class="px-3 py-2 border border-gray-300 rounded-md text-sm">
+                            <option>All Batches</option>
+                        </select>
+                        <select class="px-3 py-2 border border-gray-300 rounded-md text-sm">
+                            <option>All Halls</option>
+                        </select>
+                        <select class="px-3 py-2 border border-gray-300 rounded-md text-sm">
+                            <option>All Status</option>
+                        </select>
+                        <button class="px-4 py-2 bg-gray-200 rounded-md text-gray-700 text-sm hover:bg-gray-300"><i class="fas fa-filter"></i> Filter</button>
+                        <button class="px-4 py-2 bg-green-600 text-white rounded-md text-sm hover:bg-green-700"><i class="fas fa-download"></i> Export</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment ID</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Roll No</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">TxID</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">P1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">2204027</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Mahmudul Islam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">৳8,000</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-09</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Semester Fee</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Fully Approved</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">TX0167890</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nagad</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">P2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">2204027</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Mahmudul Islam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">৳1,200</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-09</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hall Fee</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Fully Approved</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">TX0167890</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nagad</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">P3</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-medium">2204027</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Mahmudul Islam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">৳500</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-09</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Late Fine</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">TX0167890</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nagad</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="manageUsers" class="admin-section hidden bg-white rounded-xl shadow-md p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-red-100 rounded-full p-2">
+                            <i class="fas fa-users text-red-600"></i>
+                        </div>
+                        <h2 class="text-xl font-semibold text-gray-800">Manage Users</h2>
+                    </div>
+                    <button class="py-2 px-4 bg-red-600 text-white font-semibold rounded-md shadow-sm hover:bg-red-700 focus:outline-none" onclick="document.getElementById('addOfficerModal').classList.remove('hidden')">
+                        <i class="fas fa-plus mr-2"></i> Add Officer
+                    </button>
+                </div>
+                <div class="mb-4 text-gray-600">
+                    Total users: 5
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User ID</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">U1</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Mahmudul Islam</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Student</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">mahmudul@cuet.edu</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-2"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">U2</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Jane Doe</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Student</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">jane@cuet.edu</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-2"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">U3</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Engr. A.K. Azad</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-pink-100 text-pink-800">Hall Officer</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">hallofficer@cuet.edu</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-2"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">U4</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dr. Rahman Ahmed</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Dept. Officer</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">deptoffice@cuet.edu</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-2"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">U5</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Md. Rezaul Karim</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Admin</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">admin@cuetecash.edu.bd</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <a href="#" class="text-blue-600 hover:text-blue-900 mr-2"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="addOfficerModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+                    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                        <div class="flex justify-between items-center pb-3">
+                            <h3 class="text-lg font-semibold text-gray-800">Add New Officer</h3>
+                            <button class="text-gray-400 hover:text-gray-600" onclick="document.getElementById('addOfficerModal').classList.add('hidden')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <form id="add-officer-form" class="space-y-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" id="fullName" name="fullName" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Enter full name" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="designation" class="block text-sm font-medium text-gray-700">Designation</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" id="designation" name="designation" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="e.g., Assistant Professor" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="department" class="block text-sm font-medium text-gray-700">Department</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" id="department" name="department" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="e.g., Computer Science">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="email" id="email" name="email" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="officer@cuet.edu" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="password" id="password" name="password" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Create password" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="password" id="confirmPassword" name="confirmPassword" class="block w-full pr-10 pl-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="Confirm password" required>
+                                </div>
+                            </div>
+                            <div class="flex justify-end space-x-2">
+                                <button type="button" class="py-2 px-4 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none" onclick="document.getElementById('addOfficerModal').classList.add('hidden')">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="py-2 px-4 bg-red-600 text-white font-semibold rounded-md shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                    Add Officer
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+     <!--
+    <script>
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminSections = document.querySelectorAll('.admin-section');
+        
+        function switchAdminSection(sectionId) {
+            adminTabs.forEach(t => t.classList.remove('tab-active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('tab-active');
+            adminSections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        }
+
+        adminTabs.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAdminSection(this.dataset.section);
+            });
+        });
+
+        // Initialize the dashboard to show the overview section
+        switchAdminSection('adminOverview');
+
+        const logout=document.querySelectorAll('.logout');
+        logout.forEach(button=>{ button.addEventListener('click',function(event){
+            event.preventDefault();
+            
+            // Clear all authentication data
+            localStorage.removeItem('token');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            
+            // Show logout message and redirect
+            alert('Logged out successfully!');
+            window.location.href='loginpage.html';
+        })}
+       )
+
+
+
+    </script>
+-->
+
+
+
+
+     <!-- Include the common auth.js script -->
+
+
+
+    <script src="js/auth.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        enforceAuth();
+
+        // Populate admin name from localStorage
+        const adminName = localStorage.getItem('userName');
+        if (adminName) {
+            document.querySelectorAll('.admin-name-display').forEach(el => el.textContent = adminName);
+        }
+
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminSections = document.querySelectorAll('.admin-section');
+        
+        // Main function to switch tabs and load data
+        function switchAdminSection(sectionId) {
+            adminTabs.forEach(t => t.classList.remove('tab-active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('tab-active');
+            
+            adminSections.forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            
+            // Load data for the activated section
+            loadSectionData(sectionId);
+        }
+
+        // Add click listeners to all tabs
+        adminTabs.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAdminSection(this.dataset.section);
+            });
+        });
+
+        // Initialize with the overview tab
+        switchAdminSection('adminOverview');
+    });
+
+    /**
+     * Fetches and displays data based on which section is active.
+     * @param {string} sectionId The ID of the section to load data for.
+     */
+    function loadSectionData(sectionId) {
+        switch(sectionId) {
+            case 'manageNotices':
+                fetchAndDisplayNotices();
+                break;
+            case 'viewAllPayments':
+                fetchAndDisplayPayments();
+                break;
+            case 'manageUsers':
+                fetchAndDisplayUsers();
+                break;
+            // Add cases for other sections that need to load data on view
+        }
+    }
+
+    // --- FETCH EXAMPLE 1: Loading and Displaying a List (Manage Notices) ---
+    async function fetchAndDisplayNotices() {
+        const tableBody = document.getElementById('manage-notices-table-body');
+        if (!tableBody) return;
+        tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4">Loading notices...</td></tr>';
+
+        try {
+            const response = await fetchWithAuth('/api/admin/notices');
+            if (!response.ok) throw new Error('Failed to fetch notices.');
+            const notices = await response.json();
+
+            tableBody.innerHTML = '';
+            if (notices.length === 0) {
+                 tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4">No notices found.</td></tr>';
+                 return;
+            }
+
+            notices.forEach(notice => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4">${notice.id}</td>
+                        <td class="px-6 py-4">${new Date(notice.date).toLocaleDateString()}</td>
+                        <td class="px-6 py-4">${notice.type}</td>
+                        <td class="px-6 py-4">${notice.title}</td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-red-600 hover:text-red-900" onclick="deleteNotice(${notice.id})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        } catch (error) {
+            console.error('Error fetching notices:', error);
+            tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-red-500">${error.message}</td></tr>`;
+        }
+    }
+
+    // --- FETCH EXAMPLE 2: Handling a Form Submission (Post Notice) ---
+    const postNoticeForm = document.getElementById('post-notice-form');
+    if (postNoticeForm) {
+        postNoticeForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            const button = event.target.querySelector('button[type="submit"]');
+
+            button.disabled = true;
+            button.textContent = 'Posting...';
+
+            try {
+                const response = await fetchWithAuth('/api/admin/notices', {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) throw new Error('Failed to post notice.');
+
+                alert('Notice posted successfully!');
+                event.target.reset(); // Clear the form
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Post Notice';
+            }
+        });
+    }
+
+    // --- FETCH EXAMPLE 3: Performing an Action (Delete Notice) ---
+    async function deleteNotice(noticeId) {
+        if (!confirm(`Are you sure you want to delete notice ID ${noticeId}?`)) {
+            return;
+        }
+
+        try {
+            const response = await fetchWithAuth(`/api/admin/notices/${noticeId}`, {
+                method: 'DELETE'
+            });
+            if (!response.ok) throw new Error('Failed to delete notice.');
+            
+            alert('Notice deleted successfully.');
+            fetchAndDisplayNotices(); // Refresh the list
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    }
+
+
+    // You would create similar functions for fetchAndDisplayPayments(),
+    async function fetchAndDisplayUsers() {
+        try {
+            // Fetch officers
+            const officersResponse = await fetchWithAuth('/api/admin/officers');
+            if (officersResponse.ok) {
+                const officers = await officersResponse.json();
+                displayOfficers(officers);
+            }
+            
+            // Fetch students (you may need to add this endpoint)
+            try {
+                const studentsResponse = await fetchWithAuth('/api/admin/students');
+                if (studentsResponse.ok) {
+                    const students = await studentsResponse.json();
+                    displayStudents(students);
+                }
+            } catch (error) {
+                console.log('Students endpoint not available yet');
+            }
+            
+        } catch (error) {
+            console.error('Error fetching users:', error);
+        }
+    }
+    
+    // Function to display officers in the table
+    function displayOfficers(officers) {
+        const officersTableBody = document.querySelector('#manageUsers table tbody');
+        if (!officersTableBody) return;
+        
+        // Clear existing rows (keep header)
+        officersTableBody.innerHTML = '';
+        
+        if (officers.length === 0) {
+            officersTableBody.innerHTML = '<tr><td colspan="4" class="text-center p-4">No officers found.</td></tr>';
+            return;
+        }
+        
+        officers.forEach(officer => {
+            const row = `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${officer.fullName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${officer.user.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${officer.designation}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            Active
+                        </span>
+                    </td>
+                </tr>
+            `;
+            officersTableBody.insertAdjacentHTML('beforeend', row);
+        });
+    }
+    
+    // Function to display students (placeholder for when endpoint is available)
+    function displayStudents(students) {
+        // This would populate a students table if you have one
+        console.log('Students loaded:', students);
+    }
+
+    // You would create similar functions for fetchAndDisplayPayments(),
+    // --- Add Semester Fee Form Handler ---
+const semesterFeeForm = document.getElementById('add-semester-fee-form');
+if (semesterFeeForm) {
+    semesterFeeForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+        const button = event.target.querySelector('button[type="submit"]');
+
+        button.disabled = true;
+        button.textContent = 'Saving...';
+        
+        try {
+            const response = await fetchWithAuth('/api/admin/fees/semester', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            });
+            const resultText = await response.text();
+            if (!response.ok) throw new Error(resultText);
+
+            alert('Semester Fee saved successfully!');
+            event.target.reset();
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Save Semester Fee';
+        }
+    });
+}
+
+
+// --- Add Hall Fee Form Handler ---
+const hallFeeForm = document.getElementById('add-hall-fee-form');
+if (hallFeeForm) {
+    hallFeeForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+        const button = event.target.querySelector('button[type="submit"]');
+
+        button.disabled = true;
+        button.textContent = 'Saving...';
+        
+        try {
+            const response = await fetchWithAuth('/api/admin/fees/hall', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            });
+            const resultText = await response.text();
+            if (!response.ok) throw new Error(resultText);
+            
+            alert(resultText); // Show success message from server
+            event.target.reset();
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Save Hall Fee';
+        }
+    });
+}
+
+// --- Add Officer Form Handler ---
+const addOfficerForm = document.getElementById('add-officer-form');
+if (addOfficerForm) {
+    addOfficerForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+        const button = event.target.querySelector('button[type="submit"]');
+
+        // Password validation
+        if (data.password !== data.confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+        }
+
+        // Remove confirmPassword from data as it's not needed by backend
+        delete data.confirmPassword;
+
+        button.disabled = true;
+        button.textContent = 'Adding...';
+        
+        try {
+            const response = await fetchWithAuth('/api/admin/create-officer', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            });
+            const resultText = await response.text();
+            if (!response.ok) throw new Error(resultText);
+            
+            alert(resultText); // Show success message from server
+            event.target.reset();
+            document.getElementById('addOfficerModal').classList.add('hidden');
+            
+            // Refresh the users list if we're on that section
+            if (document.getElementById('manageUsers').style.display !== 'none') {
+                fetchAndDisplayUsers();
+            }
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Add Officer';
+        }
+    });
+}
+</script>
+</body>
+</html>

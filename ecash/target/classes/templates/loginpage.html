@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body class="flex  items-center justify-center h-screen w-full bg-green-100">
+    <div class="container flex flex-col items-center justify-around h-11/12 w-4/5 md:w-1/3 p-8 bg-blue-100 rounded-2xl">
+        <section class="flex flex-col items-center justify-center mb-8 mt-12 text-center">
+            <img src="cuetlogo.png" alt="CUET Logo" class="h-12 w-auto mb-4">
+            <h2 class="text-3xl font-bold mb-2 text-gray-800">CUET eCash Login</h2>
+            <p class="text-base font-light text-gray-600">Welcome back! Please sign in to your account.</p>
+        </section>
+
+        <section class="w-full px-4">
+            <form action="#" id="mainform" class="flex flex-col w-full">
+                <div>
+               <label for="email" class="text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" class="h-12 w-full px-4 mb-6 shadow-md border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                
+                </div>
+               <div>
+           <label for="password" class="text-sm font-medium text-gray-700 mb-2">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" class="h-12 w-full px-4 mb-6 shadow-md border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+
+               </div>
+                <div>
+              <label for="select" class="text-sm font-medium text-gray-700 mb-2">Select Role</label>
+                 <div class="flex flex-row items-center justify-start mb-6">
+                    <input type="radio" value="student" name="role" id="student-role" class="form-radio h-4 w-4  text-blue-600 transition duration-150 ease-in-out mr-2">
+                    <span class="text-sm text-gray-700 mr-6">Student</span>
+                    
+                    <input type="radio" value="officer" name="role" id="officer-role" class="form-radio h-4 w-4 text-blue-600 transition duration-150 ease-in-out mr-2">
+                    <span class="text-sm text-gray-700 mr-6">Officer</span>
+                    
+                    <input type="radio" value="admin" name="role" id="admin-role" class="form-radio h-4 w-4 text-blue-600 transition duration-150 ease-in-out mr-2">
+                    <span class="text-sm text-gray-700">Admin</span>
+                </div>
+                </div>
+               
+                
+                <button id="login" type="submit" class="h-12 w-full mt-8 mb-6 bg-green-700 text-white font-bold text-lg rounded-md shadow-lg transition-all duration-300 ease-in-out hover:bg-green-800 hover:-translate-y-1">
+                  Login
+                </button>
+            </form>
+        </section>
+
+        <section id="signup" class="flex justify-around w-full px-4 text-sm font-semibold text-center mt-auto mb-12">
+            <a href="signuppage.html" class="text-green-600 hover:text-blue-800 transition-colors duration-200">Sign Up</a>
+            <a href="forgetpassword.html" class="text-green-600 hover:text-blue-800 transition-colors duration-200">Forgot Password?</a>
+        </section>
+    </div>
+
+    
+   
+   
+  <script src="loginpage.js"></script> 
+</body>
+
+</html>

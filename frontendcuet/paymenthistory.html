@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUET eCash Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-green-100 text-gray-800">
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="bg-green-200 shadow-lg border-b-2 ">
+            <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+                <!-- Logo & Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-sky-500 p-2 rounded-full text-white">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">CUET eCash</h1>
+                        <p class="text-sm text-gray-500">Student Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- User & Actions -->
+                <div class="flex items-center space-x-6">
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3 bg-sky-100 p-2 rounded-full transition-all duration-200 hover:bg-sky-200 cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center text-white font-semibold" id="student-initial">
+                            L
+                        </div>
+                        <div class="flex-col hidden sm:flex">
+                            <span id="student-name-payment" class="text-sm font-medium">Loading...</span>
+                            <span class="text-xs text-gray-500">Student</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Notification Bell -->
+                    <a href="#" class="relative text-gray-600 transition-colors duration-200 hover:text-sky-500">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                    </a>
+
+                    <!-- Logout Button -->
+                    <a href="loginpage.html" class="flex items-center space-x-2 text-gray-600 transition-colors duration-200 hover:text-red-500">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden sm:inline">Logout</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="flex-grow container mx-auto px-6 py-8">
+            <div class="max-w-7xl mx-auto">
+                <!-- Tab Navigation -->
+               <nav class="tab-nav flex overflow-x-auto border-b gap-4 border-gray-200 bg-blue-100" aria-label="Student Dashboard Tabs">
+            <a href="studentdashboard.html" class="tab-button border-b-2 border-green-500 shadow-2xl rounded-2xl flex-shrink-0 flex items-center gap-2 py-3 px-6 font-medium  text-blue-600 transition-colors duration-200 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="true">
+                <i class="fas fa-eye"></i>
+                <span>Overview</span>
+            </a>
+            <a href="viewdues.html" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl  transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
+                <i class="fas fa-list-alt"></i>
+                <span>View Dues</span>
+            </a>
+            <a href="paymenthistory.html" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl  transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
+                <i class="fas fa-history"></i>
+                <span>Payment History</span>
+            </a>
+            <a href="#" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
+                <i class="fas fa-bell"></i>
+                <span>Notices</span>
+            </a>
+        </nav>
+
+
+                <!-- Payment History Card -->
+                <div class="bg-blue-100 p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 border-b pb-4 border-gray-200">Payment History</h2>
+
+                    <!-- Responsive Table Container -->
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-green-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">TxID</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Last Payment Info -->
+                    <div class="mt-6 text-sm text-gray-500">
+                        Last Payment: <span class="font-semibold text-gray-700">৳9,900</span> on <span class="font-semibold text-gray-700">2023-07-27</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script src="js/auth.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        enforceAuth();
+        
+        // Load student name first
+        try {
+            const studentResponse = await fetchWithAuth('/api/student/overview');
+            if (studentResponse.ok) {
+                const studentData = await studentResponse.json();
+                if (studentData.fullName) {
+                    document.getElementById('student-name-payment').textContent = studentData.fullName;
+                    // Update initial with first letter of name
+                    const initial = studentData.fullName.charAt(0).toUpperCase();
+                    document.getElementById('student-initial').textContent = initial;
+                }
+            }
+        } catch (error) {
+            console.error('Error loading student data:', error);
+            document.getElementById('student-name-payment').textContent = 'Student';
+        }
+        
+        // Load payment history
+        const tableBody = document.getElementById('history-table-body');
+        
+        try {
+            const response = await fetchWithAuth('/api/student/payment-history');
+            if (!response.ok) throw new Error('Could not fetch payment history.');
+            
+            const history = await response.json();
+            
+            // Clear any static rows
+            tableBody.innerHTML = ''; 
+            
+            if (history.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center p-4">No payment history found.</td></tr>';
+                return;
+            }
+            
+            // Populate table rows dynamically
+            history.forEach(payment => {
+                const paymentDate = new Date(payment.paymentDate).toLocaleDateString();
+                const paymentType = payment.paymentType === 'BOTH' ? 'Semester + Hall Fee' : 
+                                  payment.paymentType === 'SEMESTER' ? 'Semester Fee' : 'Hall Fee';
+                const statusClass = payment.status === 'VERIFIED' ? 'text-green-600' : 
+                                  payment.status === 'REJECTED' ? 'text-red-600' : 'text-yellow-600';
+                
+                const row = `
+                    <tr class="hover:bg-green-200">
+                        <td class="px-6 py-4">${paymentDate}</td>
+                        <td class="px-6 py-4">${paymentType}</td>
+                        <td class="px-6 py-4">৳ ${payment.amount.toFixed(2)}</td>
+                        <td class="px-6 py-4">${payment.transactionId}</td>
+                        <td class="px-6 py-4">${payment.paymentMethod}</td>
+                        <td class="px-6 py-4 ${statusClass}">${payment.status}</td>
+                        <td class="px-6 py-4">
+                            ${payment.status === 'VERIFIED' ? 
+                                '<button class="text-blue-600 hover:text-blue-800" onclick="downloadReceipt(\'' + payment.transactionId + '\')"><i class="fas fa-download"></i></button>' : 
+                                '<span class="text-gray-400">N/A</span>'
+                            }
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+            
+        } catch(error) {
+            console.error("Error loading payment history:", error);
+            tableBody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-red-500">Error loading data.</td></tr>`;
+        }
+    });
+</script>
+
+
+</body>
+</html>
