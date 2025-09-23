@@ -359,39 +359,62 @@
                                 <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody id="noticesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Notices will be loaded dynamically -->
                             <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N1753644307271</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-27</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">General</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Welcome</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
-                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N1</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-07-09</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Fee</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Fee deadline extended</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
-                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">N2</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2025-06-15</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Exam</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Exam clearance requirements</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-2"><i class="fas fa-edit"></i></a>
-                                    <a href="#" class="text-red-600 hover:text-red-900"><i class="fas fa-trash-alt"></i></a>
+                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading notices...
                                 </td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Edit Notice Modal -->
+            <div id="editNoticeModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+                <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+                    <div class="mt-3">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-medium text-gray-900">Edit Notice</h3>
+                            <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <form id="editNoticeForm" class="space-y-4">
+                            <input type="hidden" id="editNoticeId">
+                            <div>
+                                <label for="editNoticeTitle" class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                                <input type="text" id="editNoticeTitle" name="title" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="editNoticeType" class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                                <select id="editNoticeType" name="noticeType" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
+                                    <option value="general">General</option>
+                                    <option value="fee">Fee</option>
+                                    <option value="exam">Exam</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="hostel">Hostel</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="editNoticeContent" class="block text-sm font-medium text-gray-700 mb-1">Content</label>
+                                <textarea id="editNoticeContent" name="content" rows="6" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label for="editNoticeDate" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                                <input type="date" id="editNoticeDate" name="postedAt" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
+                            </div>
+                            <div class="flex justify-end space-x-2 pt-4">
+                                <button type="button" onclick="closeEditModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors">
+                                    Update Notice
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
 
@@ -747,9 +770,12 @@
 
     // --- FETCH EXAMPLE 1: Loading and Displaying a List (Manage Notices) ---
     async function fetchAndDisplayNotices() {
-        const tableBody = document.getElementById('manage-notices-table-body');
-        if (!tableBody) return;
-        tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4">Loading notices...</td></tr>';
+        const tableBody = document.getElementById('noticesTableBody');
+        if (!tableBody) {
+            console.error('Table body with ID noticesTableBody not found');
+            return;
+        }
+        tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4"><i class="fas fa-spinner fa-spin"></i> Loading notices...</td></tr>';
 
         try {
             const response = await fetchWithAuth('/api/admin/notices');
@@ -764,14 +790,21 @@
 
             notices.forEach(notice => {
                 const row = `
-                    <tr>
-                        <td class="px-6 py-4">${notice.id}</td>
-                        <td class="px-6 py-4">${new Date(notice.date).toLocaleDateString()}</td>
-                        <td class="px-6 py-4">${notice.type}</td>
-                        <td class="px-6 py-4">${notice.title}</td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-red-600 hover:text-red-900" onclick="deleteNotice(${notice.id})">
-                                <i class="fas fa-trash-alt"></i>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${notice.noticeId}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatNoticeDate(notice.postedAt)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getNoticeTypeBadgeClass(notice.noticeType)}">
+                                ${notice.noticeType.charAt(0).toUpperCase() + notice.noticeType.slice(1)}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${notice.title}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                            <button onclick="editNoticeAction(${notice.noticeId})" class="text-blue-600 hover:text-blue-900 transition-colors">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="deleteNoticeAction(${notice.noticeId})" class="text-red-600 hover:text-red-900 transition-colors ml-2">
+                                <i class="fas fa-trash"></i> Delete
                             </button>
                         </td>
                     </tr>`;
@@ -779,12 +812,87 @@
             });
         } catch (error) {
             console.error('Error fetching notices:', error);
-            tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-red-500">${error.message}</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-red-500"><i class="fas fa-exclamation-triangle"></i> Error loading notices: ${error.message}</td></tr>`;
         }
     }
 
+    // Helper functions for notice display
+    function formatNoticeDate(dateString) {
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        } catch (error) {
+            return dateString; // Return original if formatting fails
+        }
+    }
+
+    function getNoticeTypeBadgeClass(type) {
+        const classes = {
+            general: 'bg-gray-100 text-gray-800',
+            fee: 'bg-green-100 text-green-800',
+            exam: 'bg-red-100 text-red-800',
+            academic: 'bg-blue-100 text-blue-800',
+            hostel: 'bg-purple-100 text-purple-800'
+        };
+        return classes[type] || classes.general;
+    }
+
+    // Edit notice functionality
+    async function editNoticeAction(noticeId) {
+        console.log('Edit notice clicked for ID:', noticeId);
+        try {
+            const response = await fetchWithAuth(`/api/admin/notices/${noticeId}`);
+            if (!response.ok) throw new Error('Failed to fetch notice details.');
+            
+            const notice = await response.json();
+            console.log('Notice data:', notice);
+            
+            // Populate the edit form
+            document.getElementById('editNoticeId').value = notice.noticeId;
+            document.getElementById('editNoticeTitle').value = notice.title;
+            document.getElementById('editNoticeType').value = notice.noticeType;
+            document.getElementById('editNoticeContent').value = notice.content;
+            document.getElementById('editNoticeDate').value = notice.postedAt.split('T')[0];
+            
+            // Show the modal
+            document.getElementById('editNoticeModal').classList.remove('hidden');
+        } catch (error) {
+            console.error('Error loading notice details:', error);
+            alert(`Error loading notice details: ${error.message}`);
+        }
+    }
+
+    // Delete notice functionality
+    async function deleteNoticeAction(noticeId) {
+        console.log('Delete notice clicked for ID:', noticeId);
+        if (!confirm(`Are you sure you want to delete notice ID ${noticeId}? This action cannot be undone.`)) {
+            return;
+        }
+
+        try {
+            const response = await fetchWithAuth(`/api/admin/notices/${noticeId}`, {
+                method: 'DELETE'
+            });
+            if (!response.ok) throw new Error('Failed to delete notice.');
+            
+            alert('Notice deleted successfully.');
+            fetchAndDisplayNotices(); // Refresh the list
+        } catch (error) {
+            console.error('Error deleting notice:', error);
+            alert(`Error deleting notice: ${error.message}`);
+        }
+    }
+
+    function closeEditModal() {
+        document.getElementById('editNoticeModal').classList.add('hidden');
+    }
+
     // --- FETCH EXAMPLE 2: Handling a Form Submission (Post Notice) ---
-    const postNoticeForm = document.getElementById('post-notice-form');
+    const postNoticeForm = document.getElementById('noticeForm');
     if (postNoticeForm) {
         postNoticeForm.addEventListener('submit', async function(event) {
             event.preventDefault();
@@ -804,6 +912,11 @@
 
                 alert('Notice posted successfully!');
                 event.target.reset(); // Clear the form
+                
+                // Refresh manage notices list if that section is visible
+                if (!document.getElementById('manageNotices').classList.contains('hidden')) {
+                    fetchAndDisplayNotices();
+                }
             } catch (error) {
                 alert(`Error: ${error.message}`);
             } finally {
@@ -815,7 +928,7 @@
 
     // --- FETCH EXAMPLE 3: Performing an Action (Delete Notice) ---
     async function deleteNotice(noticeId) {
-        if (!confirm(`Are you sure you want to delete notice ID ${noticeId}?`)) {
+        if (!confirm(`Are you sure you want to delete notice ID ${noticeId}? This action cannot be undone.`)) {
             return;
         }
 
@@ -1007,6 +1120,40 @@ if (addOfficerForm) {
 
 // Logout functionality
 document.addEventListener('DOMContentLoaded', function() {
+    // Handle edit notice form submission
+    const editForm = document.getElementById('editNoticeForm');
+    if (editForm) {
+        editForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const noticeId = document.getElementById('editNoticeId').value;
+            const formData = new FormData(this);
+            
+            const noticeData = {
+                title: formData.get('title'),
+                content: formData.get('content'),
+                noticeType: formData.get('noticeType'),
+                postedAt: formData.get('postedAt')
+            };
+
+            try {
+                const response = await fetchWithAuth(`/api/admin/notices/${noticeId}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(noticeData)
+                });
+                
+                if (!response.ok) throw new Error('Failed to update notice.');
+                
+                alert('Notice updated successfully!');
+                closeEditModal();
+                fetchAndDisplayNotices(); // Refresh the list
+            } catch (error) {
+                console.error('Error updating notice:', error);
+                alert(`Error updating notice: ${error.message}`);
+            }
+        });
+    }
+
     const logoutLinks = document.querySelectorAll('.logout-link');
     logoutLinks.forEach(button => { 
         button.addEventListener('click', function(event) {

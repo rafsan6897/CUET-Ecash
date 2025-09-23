@@ -127,8 +127,8 @@
         // Function to load notices from API
         async function loadNotices() {
             try {
-                // First try the test endpoint which should definitely work
-                const response = await fetch('/api/test/notices', {
+                // First try the officer debug endpoint which should work without authentication
+                const response = await fetch('http://localhost:8080/api/officer/debug/notices', {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',
@@ -153,9 +153,9 @@
             } catch (error) {
                 console.error('Error loading notices:', error);
                 
-                // Fallback: try the student debug endpoint
+                // Fallback: try the regular officer endpoint with authentication
                 try {
-                    const fallbackResponse = await fetch('/api/student/debug/notices', {
+                    const fallbackResponse = await fetch('http://localhost:8080/api/officer/notices', {
                         method: 'GET',
                         headers: {
                             'Content-Type': 'application/json',

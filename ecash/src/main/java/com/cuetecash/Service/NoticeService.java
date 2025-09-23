@@ -56,4 +56,51 @@ public class NoticeService {
     public List<Notice> getAllNotices() {
         return noticeRepository.findAllByOrderByPostedAtDesc();
     }
+
+    public Notice updateNotice(Long noticeId, NoticeRequestDto noticeDto, String adminEmail) {
+        Notice notice = noticeRepository.findById(noticeId)
+                .orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        // Verify admin exists
+        User adminUser = userRepository.findByEmail(adminEmail)
+                .orElseThrow(() -> new RuntimeException("Admin not found"));
+        
+        adminRepository.findByUser(adminUser)
+                .orElseThrow(() -> new RuntimeException("Admin profile not found"));
+
+        // Update notice fields
+        notice.setTitle(noticeDto.getTitle());
+        notice.setContent(noticeDto.getContent());
+        notice.setNoticeType(noticeDto.getNoticeType());
+        
+        // Parse date if provided
+        if (noticeDto.getPostedAt() != null && !noticeDto.getPostedAt().isEmpty()) {
+            try {
+                notice.setPostedAt(LocalDateTime.parse(noticeDto.getPostedAt() + "T00:00:00"));
+            } catch (Exception e) {
+                // Keep existing date if parsing fails
+            }
+        }
+
+        return noticeRepository.save(notice);
+    }
+
+    public void deleteNotice(Long noticeId, String adminEmail) {
+        Notice notice = noticeRepository.findById(noticeId)
+                .orElseThrow(() -> new RuntimeException("Notice not found"));
+
+        // Verify admin exists
+        User adminUser = userRepository.findByEmail(adminEmail)
+                .orElseThrow(() -> new RuntimeException("Admin not found"));
+        
+        adminRepository.findByUser(adminUser)
+                .orElseThrow(() -> new RuntimeException("Admin profile not found"));
+
+        noticeRepository.delete(notice);
+    }
+
+    public Notice getNoticeById(Long noticeId) {
+        return noticeRepository.findById(noticeId)
+                .orElseThrow(() -> new RuntimeException("Notice not found"));
+    }
 }

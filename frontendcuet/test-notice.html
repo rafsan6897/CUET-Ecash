@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Notice Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-8">
+        <h1 class="text-2xl font-bold mb-4">Test Notice Management</h1>
+        
+        <!-- Login Section -->
+        <div id="loginSection" class="bg-white p-6 rounded-lg shadow mb-6">
+            <h2 class="text-lg font-semibold mb-4">Login</h2>
+            <form id="loginForm" class="space-y-4">
+                <input type="email" id="email" placeholder="Email" value="admin@cuet.ac.bd" class="w-full p-2 border rounded">
+                <input type="password" id="password" placeholder="Password" value="admin123" class="w-full p-2 border rounded">
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Login</button>
+            </form>
+            <div id="loginStatus" class="mt-2"></div>
+        </div>
+
+        <!-- Notice Management Section -->
+        <div id="noticeSection" class="bg-white p-6 rounded-lg shadow hidden">
+            <h2 class="text-lg font-semibold mb-4">Notice Management</h2>
+            
+            <button onclick="loadNotices()" class="bg-green-500 text-white px-4 py-2 rounded mb-4">Load Notices</button>
+            
+            <div id="noticesContainer">
+                <table class="w-full border">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="border p-2">ID</th>
+                            <th class="border p-2">Date</th>
+                            <th class="border p-2">Type</th>
+                            <th class="border p-2">Title</th>
+                            <th class="border p-2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="noticesTableBody">
+                        <tr>
+                            <td colspan="5" class="border p-4 text-center">Click "Load Notices" to fetch data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        let token = null;
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Login failed');
+                }
+                
+                const result = await response.json();
+                token = result.token;
+                localStorage.setItem('token', token);
+                
+                document.getElementById('loginStatus').innerHTML = '<span class="text-green-500">Login successful!</span>';
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('noticeSection').classList.remove('hidden');
+                
+            } catch (error) {
+                document.getElementById('loginStatus').innerHTML = '<span class="text-red-500">Login failed: ' + error.message + '</span>';
+            }
+        });
+
+        // Load notices function
+        async function loadNotices() {
+            const tableBody = document.getElementById('noticesTableBody');
+            tableBody.innerHTML = '<tr><td colspan="5" class="border p-4 text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+            
+            try {
+                const response = await fetch('/api/admin/notices', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + (token || localStorage.getItem('token')),
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch notices: ' + response.status);
+                }
+                
+                const notices = await response.json();
+                console.log('Fetched notices:', notices);
+                
+                if (notices.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5" class="border p-4 text-center">No notices found</td></tr>';
+                    return;
+                }
+                
+                tableBody.innerHTML = notices.map(notice => `
+                    <tr>
+                        <td class="border p-2">${notice.noticeId}</td>
+                        <td class="border p-2">${formatDate(notice.postedAt)}</td>
+                        <td class="border p-2">${notice.noticeType}</td>
+                        <td class="border p-2">${notice.title}</td>
+                        <td class="border p-2">
+                            <button onclick="testEdit(${notice.noticeId})" class="bg-blue-500 text-white px-2 py-1 rounded text-sm">Edit</button>
+                            <button onclick="testDelete(${notice.noticeId})" class="bg-red-500 text-white px-2 py-1 rounded text-sm ml-1">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading notices:', error);
+                tableBody.innerHTML = `<tr><td colspan="5" class="border p-4 text-center text-red-500">Error: ${error.message}</td></tr>`;
+            }
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-GB');
+        }
+
+        async function testEdit(noticeId) {
+            try {
+                const response = await fetch(`/api/admin/notices/${noticeId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + (token || localStorage.getItem('token')),
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch notice details');
+                }
+                
+                const notice = await response.json();
+                alert('Edit notice:\n' + JSON.stringify(notice, null, 2));
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function testDelete(noticeId) {
+            if (!confirm('Delete notice ' + noticeId + '?')) return;
+            
+            try {
+                const response = await fetch(`/api/admin/notices/${noticeId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + (token || localStorage.getItem('token')),
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to delete notice');
+                }
+                
+                alert('Notice deleted successfully!');
+                loadNotices(); // Refresh
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Check if already logged in
+        if (localStorage.getItem('token')) {
+            token = localStorage.getItem('token');
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('noticeSection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

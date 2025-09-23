@@ -8,6 +8,7 @@ import com.cuetecash.dto.NoticeRequestDto;
 import com.cuetecash.dto.OfficerRequestDto;
 import com.cuetecash.model.Admin;
 import com.cuetecash.model.FeeStructure;
+import com.cuetecash.model.Notice;
 import com.cuetecash.model.Officer;
 import com.cuetecash.model.User;
 import com.cuetecash.repository.AdminRepository;
@@ -79,6 +80,42 @@ public class AdminController {
     @GetMapping("/notices")
     public ResponseEntity<?> getAllNotices() {
         return ResponseEntity.ok(noticeService.getAllNotices());
+    }
+
+    // 🔹 Get Single Notice by ID
+    @GetMapping("/notices/{noticeId}")
+    public ResponseEntity<?> getNoticeById(@PathVariable Long noticeId) {
+        try {
+            Notice notice = noticeService.getNoticeById(noticeId);
+            return ResponseEntity.ok(notice);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching notice: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Update Notice
+    @PutMapping("/notices/{noticeId}")
+    public ResponseEntity<?> updateNotice(@PathVariable Long noticeId,
+                                        @Valid @RequestBody NoticeRequestDto noticeDto,
+                                        @AuthenticationPrincipal UserDetails userDetails) {
+        try {
+            noticeService.updateNotice(noticeId, noticeDto, userDetails.getUsername());
+            return ResponseEntity.ok("Notice updated successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error updating notice: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Delete Notice
+    @DeleteMapping("/notices/{noticeId}")
+    public ResponseEntity<?> deleteNotice(@PathVariable Long noticeId,
+                                        @AuthenticationPrincipal UserDetails userDetails) {
+        try {
+            noticeService.deleteNotice(noticeId, userDetails.getUsername());
+            return ResponseEntity.ok("Notice deleted successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error deleting notice: " + e.getMessage());
+        }
     }
 
     // 🔹 Get All Officers
