@@ -67,9 +67,10 @@
                 <input type="text" name="mobileNumber" placeholder="01XXXXXXXXX" class="p-3 border border-gray-300 rounded-lg text-sm shadow-md focus:border-blue-600 focus:outline-none" />
             </div>
             <div class="col-span-6 md:col-span-3 lg:col-span-3 flex flex-col">
-                <label class="text-sm font-medium mb-1">Hall ID</label>
-                <input type="number" name="hallId" class="p-3 border border-gray-300 rounded-lg text-sm shadow-md focus:border-blue-600 focus:outline-none"/>
-                   
+                <label class="text-sm font-medium mb-1">Hall Name</label>
+                <select name="hallId" id="hallSelect" class="p-3 border border-gray-300 rounded-lg text-sm shadow-md focus:border-blue-600 focus:outline-none" required>
+                    <option value="">Loading halls...</option>
+                </select>
             </div>
 
             <div class="col-span-6 flex flex-col">

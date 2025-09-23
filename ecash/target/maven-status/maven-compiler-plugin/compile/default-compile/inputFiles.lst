@@ -7,6 +7,7 @@ E:\Newf\ecash\src\main\java\com\cuetecash\controller\AuthController.java
 E:\Newf\ecash\src\main\java\com\cuetecash\controller\OfficerController.java
 E:\Newf\ecash\src\main\java\com\cuetecash\dto\StudentSignupRequest.java
 E:\Newf\ecash\src\main\java\com\cuetecash\model\Admin.java
+E:\Newf\ecash\src\main\java\com\cuetecash\Config\HallDataMigration.java
 E:\Newf\ecash\src\main\java\com\cuetecash\dto\AuthResponse.java
 E:\Newf\ecash\src\main\java\com\cuetecash\model\ExamApproval.java
 E:\Newf\ecash\src\main\java\com\cuetecash\model\Payment.java

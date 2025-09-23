@@ -25,6 +25,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 public class AdminController {
 
     @Autowired
@@ -115,6 +116,33 @@ public class AdminController {
             return ResponseEntity.ok("Hall fee structure saved successfully.");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    // 🔹 Test endpoint to create a sample notice
+    @PostMapping("/test-notice")
+    public ResponseEntity<?> createTestNotice() {
+        try {
+            NoticeRequestDto testNotice = new NoticeRequestDto();
+            testNotice.setTitle("Test Notice from Admin");
+            testNotice.setContent("This is a test notice to verify the notice system is working properly.");
+            testNotice.setNoticeType("general");
+            testNotice.setPostedAt("2025-09-23");
+            
+            noticeService.createNotice(testNotice, "admin@cuet.ac.bd");
+            return ResponseEntity.ok("Test notice created successfully!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error creating test notice: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Debug endpoint to check notices
+    @GetMapping("/debug/notices")
+    public ResponseEntity<?> debugNotices() {
+        try {
+            return ResponseEntity.ok(noticeService.getAllNotices());
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching notices: " + e.getMessage());
         }
     }
 

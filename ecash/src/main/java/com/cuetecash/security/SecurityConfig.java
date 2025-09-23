@@ -31,6 +31,12 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/test/**").permitAll()
+                .requestMatchers("/api/admin/debug/**").permitAll() // Debug endpoints for testing
+                .requestMatchers("/api/officer/debug/**").permitAll() // Debug endpoints for testing
+                .requestMatchers("/api/student/debug/**").permitAll() // Debug endpoints for testing
+                .requestMatchers("/static/**", "/*.html", "/*.js", "/*.css", "/*.png", "/*.jpg", "/*.ico").permitAll()
+                .requestMatchers("/frontendcuet/**").permitAll() // Allow frontend directory access
                 .requestMatchers("/api/admin/**").hasRole("Admin")
                 .requestMatchers("/api/officer/**").hasRole("Officer")
                 .requestMatchers("/api/student/**").hasRole("Student")

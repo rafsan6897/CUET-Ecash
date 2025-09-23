@@ -1,6 +1,7 @@
 package com.cuetecash.controller;
 
 import com.cuetecash.Service.ExamApprovalService;
+import com.cuetecash.Service.NoticeService;
 import com.cuetecash.Service.PaymentService;
 import com.cuetecash.model.ExamApproval;
 import com.cuetecash.model.Officer;
@@ -26,6 +27,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/officer")
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 public class OfficerController {
 
     @Autowired
@@ -48,6 +50,9 @@ public class OfficerController {
     
     @Autowired
     private StudentRepository studentRepository;
+
+    @Autowired
+    private NoticeService noticeService;
 
     @GetMapping("/overview")
     public ResponseEntity<?> getOfficerOverview(Authentication authentication) {
@@ -155,7 +160,6 @@ public class OfficerController {
             payment.setStatus(Payment.PaymentStatus.REJECTED);
             payment.setVerifiedDate(LocalDateTime.now());
             payment.setVerifiedBy(officer);
-            payment.setRemarks(reason);
 
             paymentRepository.save(payment);
 
@@ -444,6 +448,28 @@ public class OfficerController {
             System.err.println("Error fetching student details: " + e.getMessage());
             e.printStackTrace();
             return ResponseEntity.badRequest().body("Error fetching student details: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Get All Notices for Officers
+    @GetMapping("/notices")
+    public ResponseEntity<?> getAllNoticesForOfficer() {
+        try {
+            // Officers can view all notices posted by admin
+            return ResponseEntity.ok(noticeService.getAllNotices());
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching notices: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Debug endpoint to test notices without authentication  
+    @GetMapping("/debug/notices")
+    public ResponseEntity<?> debugNoticesForOfficer() {
+        try {
+            // Test endpoint that doesn't require authentication
+            return ResponseEntity.ok(noticeService.getAllNotices());
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching notices: " + e.getMessage());
         }
     }
 }

@@ -1,4 +1,41 @@
- document.getElementById('signup-form').addEventListener('submit', async function(event) {
+// Load halls when page loads
+document.addEventListener('DOMContentLoaded', async function() {
+    try {
+        const response = await fetch('http://localhost:8080/api/test/halls', {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to load halls');
+        }
+
+        const halls = await response.json();
+        const hallSelect = document.getElementById('hallSelect');
+        
+        // Clear loading text
+        hallSelect.innerHTML = '<option value="">Select Hall</option>';
+        
+        // Add hall options
+        halls.forEach(hall => {
+            const option = document.createElement('option');
+            option.value = hall.hallID;
+            option.textContent = hall.hallName;
+            hallSelect.appendChild(option);
+        });
+
+        console.log('Loaded halls:', halls);
+    } catch (error) {
+        console.error('Error loading halls:', error);
+        const hallSelect = document.getElementById('hallSelect');
+        hallSelect.innerHTML = '<option value="">Error loading halls</option>';
+        alert('Could not load hall information. Please refresh the page.');
+    }
+});
+
+document.getElementById('signup-form').addEventListener('submit', async function(event) {
     event.preventDefault();
     const formData = new FormData(event.target);
     const data = Object.fromEntries(formData.entries());
@@ -6,6 +43,7 @@
     // Convert string numbers to integers
     data.batch = parseInt(data.batch, 10);
     data.currentSemester = parseInt(data.currentSemester, 10);
+    data.hallId = parseInt(data.hallId, 10);
     data.hallId = parseInt(data.hallId, 10);
 
     // Validation checks
@@ -21,6 +59,11 @@
 
     if (!data.currentSemester || data.currentSemester <= 0) {
         alert("Please enter a valid current semester!");
+        return;
+    }
+
+    if (!data.hallId || isNaN(data.hallId)) {
+        alert("Please select a valid hall!");
         return;
     }
 

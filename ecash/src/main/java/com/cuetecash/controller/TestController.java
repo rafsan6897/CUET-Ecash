@@ -3,6 +3,8 @@ package com.cuetecash.controller;
 import com.cuetecash.repository.HallRepository;
 import com.cuetecash.repository.StudentRepository;
 import com.cuetecash.repository.UserRepository;
+import com.cuetecash.repository.NoticeRepository;
+import com.cuetecash.repository.FeeStructureRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,6 +25,12 @@ public class TestController {
     
     @Autowired
     private StudentRepository studentRepository;
+
+    @Autowired
+    private NoticeRepository noticeRepository;
+
+    @Autowired
+    private FeeStructureRepository feeStructureRepository;
 
     @GetMapping("/health")
     public ResponseEntity<?> healthCheck() {
@@ -86,6 +94,55 @@ public class TestController {
         } catch (Exception e) {
             Map<String, Object> response = new HashMap<>();
             response.put("error", "Failed to fetch students: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+    
+    @GetMapping("/notices")
+    public ResponseEntity<?> getAllNotices() {
+        try {
+            return ResponseEntity.ok(noticeRepository.findAll());
+        } catch (Exception e) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("error", "Failed to fetch notices: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+    
+    @PostMapping("/add-sample-notice")
+    public ResponseEntity<?> addSampleNotice() {
+        try {
+            // Create a sample notice for testing
+            com.cuetecash.model.Notice notice = new com.cuetecash.model.Notice();
+            notice.setTitle("Welcome to CUET eCash System");
+            notice.setContent("This is a sample notice to test the notice display functionality. All students and officers can view this notice.");
+            notice.setNoticeType("GENERAL");
+            notice.setPostedAt(java.time.LocalDateTime.now());
+            
+            // Save the notice
+            com.cuetecash.model.Notice savedNotice = noticeRepository.save(notice);
+            
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Sample notice created successfully");
+            response.put("notice", savedNotice);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("error", "Failed to create sample notice: " + e.getMessage());
+            return ResponseEntity.badRequest().body(response);
+        }
+    }
+    
+    @GetMapping("/fee-structures")
+    public ResponseEntity<?> getAllFeeStructures() {
+        try {
+            Map<String, Object> response = new HashMap<>();
+            response.put("feeStructures", feeStructureRepository.findAll());
+            response.put("count", feeStructureRepository.count());
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            Map<String, Object> response = new HashMap<>();
+            response.put("error", "Failed to fetch fee structures: " + e.getMessage());
             return ResponseEntity.badRequest().body(response);
         }
     }

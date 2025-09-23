@@ -28,6 +28,7 @@ com\cuetecash\model\FeeStructure.class
 com\cuetecash\Config\DataInitializer.class
 com\cuetecash\Service\ExamApprovalService$1.class
 com\cuetecash\repository\OfficerRepository.class
+com\cuetecash\Config\HallDataMigration.class
 com\cuetecash\dto\AuthRequest.class
 com\cuetecash\security\JwtRequestFilter.class
 com\cuetecash\repository\StudentRepository.class

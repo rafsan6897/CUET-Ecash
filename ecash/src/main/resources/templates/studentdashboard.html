@@ -39,7 +39,7 @@
                         <p class="text-xs text-blue-600">Student</p>
                     </div>
                 </div>
-                <a href="loginpage.html" class="flex items-center gap-1 text-gray-600 transition-colors duration-200 hover:text-gray-800 hover:bg-gray-200 px-3 py-2 rounded-md focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2">
+                <a href="#" class="logout-btn flex items-center gap-1 text-gray-600 transition-colors duration-200 hover:text-gray-800 hover:bg-gray-200 px-3 py-2 rounded-md focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2">
                     <i class="fas fa-sign-out-alt text-lg"></i>
                     <span class="text-sm">Logout</span>
                 </a>
@@ -59,7 +59,7 @@
                 <i class="fas fa-history"></i>
                 <span>Payment History</span>
             </a>
-            <a href="#" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
+            <a href="studentnotices.html" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
                 <i class="fas fa-bell"></i>
                 <span>Notices</span>
             </a>
@@ -163,5 +163,41 @@
             </div>
         </main>
     </div>
+
+    <script>
+        // Handle logout functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    
+                    // Call logout API
+                    fetch('/api/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        credentials: 'include'
+                    })
+                    .then(response => {
+                        // Clear any stored tokens/session data
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        
+                        // Redirect to login page
+                        window.location.href = 'loginpage.html';
+                    })
+                    .catch(error => {
+                        console.error('Logout error:', error);
+                        // Even if logout API fails, still redirect to login
+                        localStorage.clear();
+                        sessionStorage.clear();
+                        window.location.href = 'loginpage.html';
+                    });
+                });
+            }
+        });
+    </script>
 </body>
 </html>

@@ -52,9 +52,6 @@ public class Payment {
     @JoinColumn(name = "verified_by")
     private Officer verifiedBy;
 
-    @Column(length = 500)
-    private String remarks;
-
     public enum PaymentType {
         SEMESTER, HALL, BOTH
     }

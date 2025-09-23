@@ -42,13 +42,14 @@ public class DataInitializer implements CommandLineRunner {
             System.out.println("Creating default halls...");
             Hall[] halls = {
                 createHall("Dr. Qudrat-e-Khuda Hall", 200),
-                createHall("Shahid Tareq Huda Hall", 180),
+                createHall("Shahid Tareq Hall", 180),
                 createHall("Kazi Nazrul Islam Hall", 150),
-                createHall("Moktijudda Hall",300),
-                createHall("Shahid Abu Sayed Hall",250),
-                createHall("Sofia Kamal Hall",220),
-                createHall("Shahid Mohammad Shah Hall",280 ),
-                createHall("Begum Shamsun Nahar Hall",300)
+                createHall("Moktijudda Hall", 300),
+                createHall("Shahid Abu Sayed Hall", 250),
+                createHall("Sofia Kamal Hall", 220),
+                createHall("Shahid Mohammad Shah Hall", 280),
+                createHall("Begum Shamsun Nahar Hall", 300)
+           
             };
             
             for (Hall hall : halls) {

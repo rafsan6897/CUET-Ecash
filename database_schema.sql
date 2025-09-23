@@ -73,6 +73,7 @@ CREATE TABLE FeeStructure (
     fee_type ENUM('HALL', 'SEMESTER') NOT NULL,
     hall_id BIGINT,
     batch INT,
+    semester INT,
     department VARCHAR(50),
     amount DECIMAL(10, 2) NOT NULL,
     late_fine DECIMAL(10, 2),
@@ -95,7 +96,6 @@ CREATE TABLE Payment (
     payment_date DATETIME NOT NULL,
     verified_date DATETIME,
     verified_by BIGINT,
-    remarks VARCHAR(500),
     FOREIGN KEY (student_id) REFERENCES Student(student_id),
     FOREIGN KEY (verified_by) REFERENCES Officer(officer_id)
 );

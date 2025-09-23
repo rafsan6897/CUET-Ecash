@@ -11,6 +11,9 @@ public class FeeStructureRequestDto {
     @NotNull
     private Integer batch;
     
+    // For both Semester and Hall Fee
+    private Integer semester;
+    
     // For Semester Fee
     private String department;
     

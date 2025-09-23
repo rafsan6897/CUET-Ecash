@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Notice API</title>
+</head>
+<body>
+    <h1>Notice API Test</h1>
+    <button onclick="addSampleNotice()">Add Sample Notice</button>
+    <button onclick="loadNotices()">Load Notices</button>
+    <div id="results"></div>
+
+    <script>
+        async function addSampleNotice() {
+            try {
+                console.log('Adding sample notice...');
+                const response = await fetch('/api/test/add-sample-notice', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+                
+                const result = await response.text();
+                console.log('Response text:', result);
+                document.getElementById('results').innerHTML += '<p>Sample Notice Added: ' + result + '</p>';
+            } catch (error) {
+                console.error('Error adding sample notice:', error);
+                document.getElementById('results').innerHTML += '<p>Error adding sample notice: ' + error.message + '</p>';
+            }
+        }
+
+        async function loadNotices() {
+            try {
+                console.log('Loading notices...');
+                const response = await fetch('/api/test/notices', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', [...response.headers.entries()]);
+                console.log('Content-Type:', response.headers.get('content-type'));
+                
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    const notices = await response.json();
+                    console.log('Notices:', notices);
+                    document.getElementById('results').innerHTML += '<p>Notices loaded successfully: ' + JSON.stringify(notices, null, 2) + '</p>';
+                } else {
+                    const text = await response.text();
+                    console.log('Non-JSON response:', text);
+                    document.getElementById('results').innerHTML += '<p>Error: Expected JSON but got: ' + contentType + '</p><pre>' + text + '</pre>';
+                }
+            } catch (error) {
+                console.error('Error loading notices:', error);
+                document.getElementById('results').innerHTML += '<p>Error loading notices: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

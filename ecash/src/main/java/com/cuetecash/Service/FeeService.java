@@ -32,6 +32,7 @@ public class FeeService {
         FeeStructure fee = new FeeStructure();
         fee.setFeeType(type);
         fee.setBatch(dto.getBatch());
+        fee.setSemester(dto.getSemester()); // Set semester from DTO
         fee.setAmount(dto.getAmount());
         fee.setLateFine(dto.getLateFine() != null ? dto.getLateFine() : BigDecimal.ZERO);
         fee.setDeadline(LocalDate.parse(dto.getDeadline(), DateTimeFormatter.ISO_LOCAL_DATE));

@@ -66,8 +66,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                              <div class="text-left">
-                                <p id="officer-name-header" class="font-semibold text-sm text-gray-800">Loading...</p>
-                                <p id="officer-designation-header" class="text-xs text-white bg-brand-purple rounded-full px-2 py-0.5">Loading...</p>
+                                <p class="font-semibold text-sm text-gray-800">Dr. Rahman Ahmed</p>
+                                <p class="text-xs text-white bg-brand-purple rounded-full px-2 py-0.5">Dept. Officer</p>
                             </div>
                         </div>
                          <button class="text-gray-500 hover:text-gray-800">
@@ -112,83 +112,130 @@
 
             <div class="bg-white rounded-lg shadow-lg p-6">
                 <h2 class="text-xl font-bold text-gray-900 mb-6">Officer Notices</h2>
-                <div class="space-y-4">
-                    <div class="p-4 border-l-4 border-blue-500">
-                        <p class="text-sm text-black mb-1">2025-07-09</p>
-                        <p class="text-gray-800">"Final date for semester fee payment is July 10."</p>
-                    </div>
-                    <div class="p-4 border-l-4 border-green-500 bg-highlight-green rounded-r-lg">
-                        <p class="text-sm text-black mb-1">2025-06-28</p>
-                        <p class="text-gray-800">"Officer approval required before exam clearance."</p>
+                <div id="noticesContainer" class="space-y-4">
+                    <!-- Notices will be loaded dynamically -->
+                    <div class="text-center py-4">
+                        <i class="fas fa-spinner fa-spin text-gray-400 text-2xl"></i>
+                        <p class="text-gray-500 mt-2">Loading notices...</p>
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
+    <script>
+        // Function to load notices from API
+        async function loadNotices() {
+            try {
+                // First try the test endpoint which should definitely work
+                const response = await fetch('/api/test/notices', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
 
-    <script src="js/auth.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', async () => {
-        enforceAuth();
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Failed to fetch notices: ${response.status} ${response.statusText}. Response: ${errorText}`);
+                }
 
-        // Populate user name from API
-        try {
-            const response = await fetchWithAuth('/api/officer-profile');
-            if (!response.ok) throw new Error('Failed to fetch officer profile.');
-            const officerProfile = await response.json();
+                // Check if response is actually JSON
+                const contentType = response.headers.get('content-type');
+                if (!contentType || !contentType.includes('application/json')) {
+                    const responseText = await response.text();
+                    throw new Error(`Expected JSON but got: ${contentType}. Response: ${responseText}`);
+                }
 
-            document.getElementById('officer-name-header').textContent = officerProfile.name;
-            document.getElementById('officer-designation-header').textContent = officerProfile.designation;
-        } catch (error) {
-            console.error('Error loading officer profile:', error);
-            document.getElementById('officer-name-header').textContent = 'Error loading officer name';
-            document.getElementById('officer-designation-header').textContent = 'Error loading officer designation';
+                const notices = await response.json();
+                console.log('Loaded notices:', notices); // Debug log
+                displayNotices(notices);
+            } catch (error) {
+                console.error('Error loading notices:', error);
+                
+                // Fallback: try the student debug endpoint
+                try {
+                    const fallbackResponse = await fetch('/api/student/debug/notices', {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    });
+
+                    if (fallbackResponse.ok) {
+                        // Check if response is actually JSON
+                        const contentType = fallbackResponse.headers.get('content-type');
+                        if (!contentType || !contentType.includes('application/json')) {
+                            const responseText = await fallbackResponse.text();
+                            throw new Error(`Expected JSON but got: ${contentType}. Response: ${responseText}`);
+                        }
+                        
+                        const notices = await fallbackResponse.json();
+                        console.log('Loaded notices (fallback):', notices);
+                        displayNotices(notices);
+                        return;
+                    }
+                } catch (fallbackError) {
+                    console.error('Fallback also failed:', fallbackError);
+                }
+                
+                // If both endpoints fail, show a user-friendly message
+                displayError('Unable to load notices. Please try logging in first or contact support.');
+            }
         }
 
-        // Populate notices
-        const noticeContainer = document.getElementById('notice-list-container');
-        noticeContainer.innerHTML = '<p class="text-center p-4">Loading notices...</p>';
-
-        try {
-            // This endpoint should return notices for the logged-in user type (e.g., student, officer)
-            const response = await fetchWithAuth('/api/notices');
-            if (!response.ok) throw new Error('Failed to fetch notices.');
-            const notices = await response.json();
-
-            noticeContainer.innerHTML = ''; // Clear the loading message
-
+        // Function to display notices
+        function displayNotices(notices) {
+            const container = document.getElementById('noticesContainer');
+            
             if (notices.length === 0) {
-                noticeContainer.innerHTML = '<p class="text-center p-4">No notices available at this time.</p>';
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-bell-slash text-gray-400 text-3xl"></i>
+                        <p class="text-gray-500 mt-2">No notices available</p>
+                    </div>
+                `;
                 return;
             }
 
-            // A map for styling based on notice type, just for aesthetics
-            const borderColors = {
-                'general': 'border-blue-500',
-                'fee': 'border-red-500',
-                'exam': 'border-green-500'
-            };
-
-            notices.forEach(notice => {
-                const noticeDate = new Date(notice.postedAt).toLocaleDateString();
-                const borderColor = borderColors[notice.noticeType.toLowerCase()] || 'border-gray-400';
+            container.innerHTML = notices.map((notice, index) => {
+                const date = new Date(notice.postedAt).toLocaleDateString();
+                const borderColor = index % 2 === 0 ? 'border-blue-500' : 'border-green-500';
+                const bgColor = index % 2 === 0 ? '' : 'bg-green-50';
                 
-                const noticeElement = `
-                    <div class="p-4 border-l-4 ${borderColor} bg-white shadow-sm rounded-r-lg">
-                        <p class="text-sm text-gray-500 mb-1">${noticeDate} - [${notice.noticeType}]</p>
-                        <p class="font-semibold text-gray-800">${notice.title}</p>
-                        <p class="text-gray-700 mt-1">${notice.content}</p>
+                return `
+                    <div class="p-4 border-l-4 ${borderColor} ${bgColor} rounded-r-lg">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-gray-600 font-medium">${date}</span>
+                                ${notice.noticeType ? `<span class="px-2 py-1 text-xs bg-gray-200 text-gray-700 rounded-full">${notice.noticeType}</span>` : ''}
+                            </div>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-1">${notice.title}</h3>
+                        <p class="text-gray-800">${notice.content}</p>
+                        ${notice.admin ? `<p class="text-sm text-gray-500 mt-2">Posted by: ${notice.admin.fullName || 'Admin'}</p>` : ''}
                     </div>
                 `;
-                noticeContainer.insertAdjacentHTML('beforeend', noticeElement);
-            });
-
-        } catch (error) {
-            console.error('Error loading notices:', error);
-            noticeContainer.innerHTML = `<p class="text-center p-4 text-red-500">${error.message}</p>`;
+            }).join('');
         }
-    });
-</script>
+
+        // Function to display error message
+        function displayError(message = 'Failed to load notices') {
+            const container = document.getElementById('noticesContainer');
+            container.innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fas fa-exclamation-triangle text-red-400 text-3xl"></i>
+                    <p class="text-red-500 mt-2">${message}</p>
+                    <button onclick="loadNotices()" class="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                        Try Again
+                    </button>
+                </div>
+            `;
+        }
+
+        // Load notices when page loads
+        document.addEventListener('DOMContentLoaded', loadNotices);
+    </script>
+
 </body>
 </html>

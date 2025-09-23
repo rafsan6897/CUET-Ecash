@@ -126,6 +126,17 @@ public class AuthController {
         }
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
+        try {
+            // In a stateless JWT setup, logout is typically handled on the client side
+            // by removing the token. But we can provide a confirmation endpoint.
+            return ResponseEntity.ok("Logged out successfully");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Logout failed: " + e.getMessage());
+        }
+    }
+
     // Temporary debug endpoint - remove after testing
     @GetMapping("/debug/users")
     public ResponseEntity<?> debugUsers() {
