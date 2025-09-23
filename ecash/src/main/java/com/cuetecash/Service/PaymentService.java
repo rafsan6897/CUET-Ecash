@@ -5,6 +5,10 @@ import com.cuetecash.model.Student;
 import com.cuetecash.repository.PaymentRepository;
 import com.cuetecash.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,6 +58,49 @@ public class PaymentService {
 
     public List<Payment> getPendingPayments() {
         return paymentRepository.findByStatusWithStudent(Payment.PaymentStatus.PENDING);
+    }
+
+    // New methods for admin functionality
+    public List<Payment> getAllPayments() {
+        return paymentRepository.findAllByOrderByPaymentDateDesc();
+    }
+
+    public List<Payment> getPaymentsByStatus(Payment.PaymentStatus status) {
+        return paymentRepository.findByStatusOrderByPaymentDateDesc(status);
+    }
+
+    public List<Payment> searchPayments(String searchTerm, Integer batch, Long hallId, String status) {
+        // If all filters are empty, return all payments
+        if ((searchTerm == null || searchTerm.trim().isEmpty()) && 
+            (batch == null || batch == 0) && 
+            (hallId == null || hallId == 0) && 
+            (status == null || status.equals("All Status"))) {
+            return getAllPayments();
+        }
+
+        // Convert status string to enum
+        Payment.PaymentStatus paymentStatus = null;
+        if (status != null && !status.equals("All Status")) {
+            try {
+                paymentStatus = Payment.PaymentStatus.valueOf(status.toUpperCase());
+            } catch (IllegalArgumentException e) {
+                // Invalid status, ignore
+            }
+        }
+
+        return paymentRepository.findPaymentsWithFilters(searchTerm, batch, hallId, paymentStatus);
+    }
+
+    public Long getTotalPaymentCount() {
+        return paymentRepository.count();
+    }
+
+    public BigDecimal getTotalPaymentAmount() {
+        return paymentRepository.sumAllPaymentAmounts();
+    }
+
+    public Long getPaymentCountByStatus(Payment.PaymentStatus status) {
+        return paymentRepository.countByStatus(status);
     }
 
     private String generateTransactionId() {

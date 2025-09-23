@@ -38,4 +38,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     
     // Find by department
     List<Student> findByDepartment(String department);
+
+    // Get distinct batches for filter dropdown
+    @Query("SELECT DISTINCT s.batch FROM Student s ORDER BY s.batch")
+    List<Integer> findDistinctBatches();
 }

@@ -3,15 +3,20 @@ package com.cuetecash.controller;
 import com.cuetecash.Service.FeeService;
 import com.cuetecash.Service.NoticeService;
 import com.cuetecash.Service.OfficerService;
+import com.cuetecash.Service.PaymentService;
 import com.cuetecash.dto.FeeStructureRequestDto;
 import com.cuetecash.dto.NoticeRequestDto;
 import com.cuetecash.dto.OfficerRequestDto;
 import com.cuetecash.model.Admin;
 import com.cuetecash.model.FeeStructure;
+import com.cuetecash.model.Hall;
 import com.cuetecash.model.Notice;
 import com.cuetecash.model.Officer;
+import com.cuetecash.model.Payment;
 import com.cuetecash.model.User;
 import com.cuetecash.repository.AdminRepository;
+import com.cuetecash.repository.HallRepository;
+import com.cuetecash.repository.StudentRepository;
 import com.cuetecash.repository.UserRepository;
 
 import jakarta.validation.Valid;
@@ -22,7 +27,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -43,6 +51,15 @@ public class AdminController {
     
     @Autowired
     private OfficerService officerService;
+
+    @Autowired
+    private PaymentService paymentService;
+
+    @Autowired
+    private HallRepository hallRepository;
+
+    @Autowired
+    private StudentRepository studentRepository;
 
     // 🔹 Dashboard Overview (Admin Details)
     @GetMapping("/overview")
@@ -180,6 +197,86 @@ public class AdminController {
             return ResponseEntity.ok(noticeService.getAllNotices());
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Error fetching notices: " + e.getMessage());
+        }
+    }
+
+    // 🔹 Payment Management Endpoints
+
+    // Get all payments
+    @GetMapping("/payments")
+    public ResponseEntity<?> getAllPayments() {
+        try {
+            List<Payment> payments = paymentService.getAllPayments();
+            return ResponseEntity.ok(payments);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching payments: " + e.getMessage());
+        }
+    }
+
+    // Search payments with filters
+    @GetMapping("/payments/search")
+    public ResponseEntity<?> searchPayments(
+            @RequestParam(required = false) String searchTerm,
+            @RequestParam(required = false) Integer batch,
+            @RequestParam(required = false) Long hallId,
+            @RequestParam(required = false) String status) {
+        try {
+            List<Payment> payments = paymentService.searchPayments(searchTerm, batch, hallId, status);
+            return ResponseEntity.ok(payments);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error searching payments: " + e.getMessage());
+        }
+    }
+
+    // Get payment statistics
+    @GetMapping("/payments/stats")
+    public ResponseEntity<?> getPaymentStats() {
+        try {
+            Map<String, Object> stats = new HashMap<>();
+            stats.put("totalPayments", paymentService.getTotalPaymentCount());
+            stats.put("totalAmount", paymentService.getTotalPaymentAmount());
+            stats.put("pendingCount", paymentService.getPaymentCountByStatus(Payment.PaymentStatus.PENDING));
+            stats.put("verifiedCount", paymentService.getPaymentCountByStatus(Payment.PaymentStatus.VERIFIED));
+            stats.put("rejectedCount", paymentService.getPaymentCountByStatus(Payment.PaymentStatus.REJECTED));
+            return ResponseEntity.ok(stats);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching payment statistics: " + e.getMessage());
+        }
+    }
+
+    // Get payments by status
+    @GetMapping("/payments/status/{status}")
+    public ResponseEntity<?> getPaymentsByStatus(@PathVariable String status) {
+        try {
+            Payment.PaymentStatus paymentStatus = Payment.PaymentStatus.valueOf(status.toUpperCase());
+            List<Payment> payments = paymentService.getPaymentsByStatus(paymentStatus);
+            return ResponseEntity.ok(payments);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("Invalid payment status: " + status);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching payments by status: " + e.getMessage());
+        }
+    }
+
+    // Get all halls for filter dropdown
+    @GetMapping("/halls")
+    public ResponseEntity<?> getAllHalls() {
+        try {
+            List<Hall> halls = hallRepository.findAll();
+            return ResponseEntity.ok(halls);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching halls: " + e.getMessage());
+        }
+    }
+
+    // Get all batches for filter dropdown
+    @GetMapping("/batches")
+    public ResponseEntity<?> getAllBatches() {
+        try {
+            List<Integer> batches = studentRepository.findDistinctBatches();
+            return ResponseEntity.ok(batches);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error fetching batches: " + e.getMessage());
         }
     }
 
