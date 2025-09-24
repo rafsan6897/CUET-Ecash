@@ -244,6 +244,15 @@
                     if (deptEl) deptEl.textContent = student.department;
                 }
                 
+                if (student.email) {
+                    const emailEl = document.getElementById('student-email');
+                    if (emailEl) emailEl.textContent = student.email;
+                } else {
+                    // Fallback to localStorage email if API doesn't return email
+                    const emailEl = document.getElementById('student-email');
+                    if (emailEl) emailEl.textContent = localStorage.getItem('userEmail') || 'Not Available';
+                }
+                
                 if (student.hall && student.hall.hallName) {
                     const hallEl = document.getElementById('student-hall');
                     if (hallEl) hallEl.textContent = student.hall.hallName;

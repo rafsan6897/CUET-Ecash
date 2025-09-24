@@ -126,12 +126,13 @@
                         </svg>
                         <span>Filter by:</span>
                     </div>
-                    <select class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                        <option>All Batches</option>
+                    <select id="batch-filter" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                        <option value="">All Batches</option>
                     </select>
-                    <select class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                        <option>All Semesters</option>
+                    <select id="semester-filter" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                        <option value="">All Semesters</option>
                     </select>
+                    <button id="clear-filters" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-md transition-colors duration-200">Clear Filters</button>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -159,8 +160,11 @@
     <!-- Include the common auth.js script -->
     <script src="js/auth.js"></script>
     <script>
-        // Global variables to store officer data
+        // Global variables to store officer data and all approvals
         let officerData = null;
+        let allApprovals = []; // Store all approvals for filtering
+        let availableBatches = new Set();
+        let availableSemesters = new Set();
 
         // Function to load officer data
         async function loadOfficerData() {
@@ -196,46 +200,112 @@
                 console.log('Received approvals:', approvals);
                 console.log('Number of approvals:', approvals.length);
                 
-                tableBody.innerHTML = '';
+                // Store all approvals for filtering
+                allApprovals = approvals;
                 
-                if (approvals.length === 0) {
-                     tableBody.innerHTML = '<tr><td colspan="8" class="text-center p-4">No pending approvals found.</td></tr>';
-                     return;
-                }
-
-                approvals.forEach((payment, index) => {
-                    console.log(`Processing payment ${index}:`, payment);
-                    const paymentDate = new Date(payment.paymentDate).toLocaleDateString();
-                    const paymentType = payment.paymentType === 'BOTH' ? 'Semester + Hall' : 
-                                      payment.paymentType === 'SEMESTER' ? 'Semester Fee' : 'Hall Fee';
-                    
-                    const row = document.createElement('tr');
-                    row.className = 'border-b border-gray-200';
-                    row.innerHTML = `
-                        <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900">${payment.student?.rollNumber || 'N/A'}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${payment.student?.fullName || 'N/A'}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">৳${payment.amount.toFixed(2)}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">৳0</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${paymentDate}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${paymentType}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-orange-600">
-                            <div class="flex items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                ${payment.status}
-                            </div>
-                        </td>
-                        <td class="relative whitespace-nowrap py-4 pl-3 text-sm font-medium">
-                            <button data-payment-id="${payment.paymentId}" class="approve-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition-colors duration-200">Approve ${paymentType}</button>
-                        </td>
-                    `;
-                    tableBody.appendChild(row);
-                });
+                // Populate filter dropdowns
+                populateFilters(approvals);
+                
+                // Display all approvals initially
+                displayApprovals(approvals);
+                
             } catch (error) {
                 console.error("Error loading approvals:", error);
                 tableBody.innerHTML = `<tr><td colspan="8" class="text-center p-4 text-red-500">Error loading data: ${error.message}</td></tr>`;
             }
+        }
+
+        function populateFilters(approvals) {
+            // Clear existing filter data
+            availableBatches.clear();
+            availableSemesters.clear();
+            
+            // Extract unique batches and semesters
+            approvals.forEach(payment => {
+                if (payment.student?.batch) {
+                    availableBatches.add(payment.student.batch);
+                }
+                if (payment.student?.currentSemester) {
+                    availableSemesters.add(payment.student.currentSemester);
+                }
+            });
+            
+            // Populate batch filter
+            const batchFilter = document.getElementById('batch-filter');
+            batchFilter.innerHTML = '<option value="">All Batches</option>';
+            Array.from(availableBatches).sort((a, b) => b - a).forEach(batch => {
+                batchFilter.innerHTML += `<option value="${batch}">Batch ${batch}</option>`;
+            });
+            
+            // Populate semester filter
+            const semesterFilter = document.getElementById('semester-filter');
+            semesterFilter.innerHTML = '<option value="">All Semesters</option>';
+            Array.from(availableSemesters).sort((a, b) => a - b).forEach(semester => {
+                semesterFilter.innerHTML += `<option value="${semester}">Semester ${semester}</option>`;
+            });
+        }
+
+        function displayApprovals(approvals) {
+            const tableBody = document.getElementById('approval-table-body');
+            tableBody.innerHTML = '';
+            
+            if (approvals.length === 0) {
+                 tableBody.innerHTML = '<tr><td colspan="8" class="text-center p-4">No approvals found matching your filters.</td></tr>';
+                 return;
+            }
+
+            approvals.forEach((payment, index) => {
+                console.log(`Processing payment ${index}:`, payment);
+                const paymentDate = new Date(payment.paymentDate).toLocaleDateString();
+                const paymentType = payment.paymentType === 'BOTH' ? 'Semester + Hall' : 
+                                  payment.paymentType === 'SEMESTER' ? 'Semester Fee' : 'Hall Fee';
+                
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-200';
+                row.innerHTML = `
+                    <td class="whitespace-nowrap py-4 pr-3 text-sm font-medium text-gray-900">${payment.student?.rollNumber || 'N/A'}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${payment.student?.fullName || 'N/A'}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">৳${payment.amount.toFixed(2)}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">৳0</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${paymentDate}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600">${paymentType}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-orange-600">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            ${payment.status}
+                        </div>
+                    </td>
+                    <td class="relative whitespace-nowrap py-4 pl-3 text-sm font-medium">
+                        <button data-payment-id="${payment.paymentId}" class="approve-btn bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition-colors duration-200">Approve ${paymentType}</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function applyFilters() {
+            const selectedBatch = document.getElementById('batch-filter').value;
+            const selectedSemester = document.getElementById('semester-filter').value;
+            
+            let filteredApprovals = allApprovals;
+            
+            // Apply batch filter
+            if (selectedBatch) {
+                filteredApprovals = filteredApprovals.filter(payment => 
+                    payment.student?.batch == selectedBatch
+                );
+            }
+            
+            // Apply semester filter
+            if (selectedSemester) {
+                filteredApprovals = filteredApprovals.filter(payment => 
+                    payment.student?.currentSemester == selectedSemester
+                );
+            }
+            
+            displayApprovals(filteredApprovals);
         }
 
         // Handle approval button clicks
@@ -251,13 +321,27 @@
                     if (!response.ok) throw new Error('Approval failed.');
                     
                     alert('Payment approved successfully!');
-                    fetchApprovals(); // Refresh the list
+                    // Remove the approved payment from allApprovals array
+                    allApprovals = allApprovals.filter(payment => payment.paymentId != paymentId);
+                    // Reapply current filters
+                    applyFilters();
                 } catch(error) {
                     alert('Error: ' + error.message);
                     button.disabled = false;
                     button.textContent = button.textContent.replace('Approving...', 'Approve');
                 }
             }
+        });
+
+        // Add event listeners for filters
+        document.getElementById('batch-filter').addEventListener('change', applyFilters);
+        document.getElementById('semester-filter').addEventListener('change', applyFilters);
+        
+        // Clear filters button
+        document.getElementById('clear-filters').addEventListener('click', function() {
+            document.getElementById('batch-filter').value = '';
+            document.getElementById('semester-filter').value = '';
+            displayApprovals(allApprovals);
         });
 
         // Debug button functionality

@@ -50,8 +50,10 @@
                     <span class="text-blue-600 text-xs bg-blue-100 px-2 py-0.5 rounded-full self-end">Student</span>
                 </div>
             </div>
-            <i class="fas fa-bell text-gray-500 text-xl cursor-pointer"></i>
-            <div class="flex items-center space-x-1 cursor-pointer text-gray-500 hover:text-gray-700">
+            <a href="studentnotices.html" class="text-gray-500 hover:text-blue-500 transition-colors duration-200">
+                <i class="fas fa-bell text-xl"></i>
+            </a>
+            <div class="flex items-center space-x-1 cursor-pointer text-gray-500 hover:text-gray-700" onclick="logout()">
                 <i class="fas fa-sign-out-alt text-xl"></i>
                 <span class="text-sm">Logout</span>
             </div>
@@ -72,7 +74,7 @@
                 <a href="paymenthistory.html" class="flex-1 mx-2 shadow-2xl border-b-2 border-green-600 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 transition duration-200 ease-in-out">
                     Payment History
                 </a>
-                <a href="#" class="flex-1 mx-2 shadow-2xl border-b-2 border-green-600 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 transition duration-200 ease-in-out">
+                <a href="studentnotices.html" class="flex-1 shadow-2xl border-b-2 border-green-600 text-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 transition duration-200 ease-in-out">
                     Notices
                 </a>
             </nav>
@@ -431,6 +433,14 @@
             document.getElementById('total-payable').textContent = 'Error';
         }
     });
+    
+    // Logout function
+    function logout() {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userRole');
+        window.location.href = 'loginpage.html';
+    }
+</script>
 </script>
 </body>
 </html>

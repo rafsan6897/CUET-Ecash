@@ -62,7 +62,7 @@
                     </div>
                     
                     <!-- Notification Bell -->
-                    <a href="#" class="relative text-gray-600 transition-colors duration-200 hover:text-sky-500">
+                    <a href="studentnotices.html" class="relative text-gray-600 transition-colors duration-200 hover:text-sky-500">
                         <i class="fas fa-bell text-lg"></i>
                         <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
                     </a>
@@ -93,7 +93,7 @@
                 <i class="fas fa-history"></i>
                 <span>Payment History</span>
             </a>
-            <a href="#" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
+            <a href="studentnotices.html" class="tab-button flex-shrink-0 flex items-center gap-2 py-3 px-6 text-gray-600 font-medium border-b-2 border-green-500 shadow-2xl rounded-2xl transition-colors duration-200 hover:text-blue-600 hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2" role="tab" aria-selected="false">
                 <i class="fas fa-bell"></i>
                 <span>Notices</span>
             </a>
@@ -205,6 +205,26 @@
             tableBody.innerHTML = `<tr><td colspan="7" class="text-center p-4 text-red-500">Error loading data.</td></tr>`;
         }
     });
+    
+    // Function to download payment receipt
+    function downloadReceipt(transactionId) {
+        if (!transactionId) {
+            alert('Transaction ID not found');
+            return;
+        }
+        
+        // Show loading state
+        alert('Generating receipt for Transaction: ' + transactionId + '\n\nNote: This would normally download a PDF receipt.');
+        
+        // In a real implementation, this would:
+        // 1. Make API call to generate receipt
+        // 2. Download the PDF file
+        // Example:
+        // window.open(`/api/student/receipt/${transactionId}`, '_blank');
+        
+        console.log('Download receipt requested for transaction:', transactionId);
+    }
+</script>
 </script>
 
 

@@ -21,6 +21,7 @@ document.getElementById('mainform').addEventListener('submit', async function(ev
         localStorage.setItem('token', data.jwt);
         localStorage.setItem('userRole', data.role);
         localStorage.setItem('userName', data.name);
+        localStorage.setItem('userEmail', email); // Store the email used for login
 
         switch(data.role) {
             case 'Student': window.location.href = 'studentdashboard.html'; break;

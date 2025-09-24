@@ -278,8 +278,8 @@
 
                     <!-- Action Buttons -->
                     <div class="flex justify-end space-x-3 pt-4">
-                        <button type="button" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md transition-colors duration-200">View Dues</button>
-                        <button type="button" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition-colors duration-200">Approve for Exam</button>
+                        <button type="button" onclick="viewStudentDues()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-md transition-colors duration-200">View Dues</button>
+                        <button type="button" onclick="approveForExam()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-md transition-colors duration-200">Approve for Exam</button>
                     </div>
 
                 </div>
@@ -525,6 +525,47 @@
             } catch (error) {
                 console.error('Error fetching student details:', error);
                 alert('Error loading student details. Please try again.');
+            }
+        }
+        
+        // Function to view student dues
+        function viewStudentDues() {
+            const studentDetails = document.getElementById('student-details');
+            if (!studentDetails || studentDetails.style.display === 'none') {
+                alert('Please select a student first');
+                return;
+            }
+            
+            const studentName = document.getElementById('student-name').textContent;
+            const studentDues = document.getElementById('student-dues').textContent;
+            
+            alert(`Student: ${studentName}\nCurrent Dues: ${studentDues}\n\nNote: This would normally redirect to a detailed dues page.`);
+        }
+        
+        // Function to approve student for exam
+        function approveForExam() {
+            const studentDetails = document.getElementById('student-details');
+            if (!studentDetails || studentDetails.style.display === 'none') {
+                alert('Please select a student first');
+                return;
+            }
+            
+            const studentName = document.getElementById('student-name').textContent;
+            const studentDues = document.getElementById('student-dues').textContent;
+            
+            // Check if student has dues
+            const duesAmount = parseFloat(studentDues.replace('৳', '').replace(',', ''));
+            
+            if (duesAmount > 0) {
+                const confirmApproval = confirm(`Student: ${studentName}\nHas outstanding dues: ${studentDues}\n\nAre you sure you want to approve them for exam?`);
+                if (confirmApproval) {
+                    alert('Student approved for exam despite outstanding dues.\n\nNote: This would normally update the database.');
+                }
+            } else {
+                const confirmApproval = confirm(`Student: ${studentName}\nNo outstanding dues.\n\nApprove for exam?`);
+                if (confirmApproval) {
+                    alert('Student approved for exam successfully!\n\nNote: This would normally update the database.');
+                }
             }
         }
     </script>
