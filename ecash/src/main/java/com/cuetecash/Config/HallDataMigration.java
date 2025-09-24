@@ -27,7 +27,7 @@ public class HallDataMigration implements CommandLineRunner {
     private HallRepository hallRepository;
 
     // Set this to false after migration is complete to disable this script
-    private static final boolean MIGRATION_ENABLED = true;
+    private static final boolean MIGRATION_ENABLED = false;
 
     @Override
     @Transactional
@@ -39,10 +39,10 @@ public class HallDataMigration implements CommandLineRunner {
 
         System.out.println("Starting Hall Data Migration...");
 
-        // Step 1: Remove old halls
-        removeOldHalls();
+        // Step 1: Skip removing halls - just add missing ones
+        // removeOldHalls();
 
-        // Step 2: Add new halls
+        // Step 2: Add missing halls
         addNewHalls();
 
         System.out.println("Hall Data Migration completed successfully!");
@@ -80,8 +80,11 @@ public class HallDataMigration implements CommandLineRunner {
     private void addNewHalls() {
         System.out.println("Adding new halls...");
 
-        // New halls to add
+        // New halls to add (all 8 halls)
         String[][] newHalls = {
+            {"Dr. Qudrat-e-Khuda Hall", "200"},
+            {"Shahid Tareq Hall", "180"},
+            {"Kazi Nazrul Islam Hall", "150"},
             {"Moktijudda Hall", "300"},
             {"Shahid Abu Sayed Hall", "250"},
             {"Sofia Kamal Hall", "220"},

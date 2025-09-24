@@ -246,17 +246,7 @@
                     <div class="md:col-span-2">
                         <label for="hallId" class="block text-sm font-medium text-gray-700 mb-1">Hall Name</label>
                         <select id="hallId" name="hallId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
-                            <option value="">Select Hall</option>
-                            <option value="1">Dr. Qudrat-e-Khuda Hall</option>
-                            <option value="2">Shahid Tareq Hall</option>
-                            <option value="3">Kazi Nazrul Islam Hall</option>
-                            <option value="4">Shahid Abu Sayed Hall</option>
-                            <option value="5">Sofia Kamal Hall</option>
-                            <option value="6">Shahid Mohammad Shah Hall</option>
-                            <option value="7">Begum Shamsun Nahar Hall</option>
-                
-                             
-                
+                            <option value="">Loading halls...</option>
                         </select>
                     </div>
                     <div>
@@ -323,6 +313,8 @@
                             <option value="GENERAL">General</option>
                             <option value="FEE">Fee</option>
                             <option value="EXAM">Exam</option>
+                            <option value="ACADEMIC">Academic</option>
+                            <option value="HOSTEL">Hostel</option>
                         </select>
                     </div>
                     <div class="md:col-span-2">
@@ -390,11 +382,11 @@
                             <div>
                                 <label for="editNoticeType" class="block text-sm font-medium text-gray-700 mb-1">Type</label>
                                 <select id="editNoticeType" name="noticeType" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm">
-                                    <option value="general">General</option>
-                                    <option value="fee">Fee</option>
-                                    <option value="exam">Exam</option>
-                                    <option value="academic">Academic</option>
-                                    <option value="hostel">Hostel</option>
+                                    <option value="GENERAL">General</option>
+                                    <option value="FEE">Fee</option>
+                                    <option value="EXAM">Exam</option>
+                                    <option value="ACADEMIC">Academic</option>
+                                    <option value="HOSTEL">Hostel</option>
                                 </select>
                             </div>
                             <div>
@@ -630,25 +622,7 @@
     <script>
         const adminTabs = document.querySelectorAll('.admin-tab');
         const adminSections = document.querySelectorAll('.admin-section');
-        
-        function switchAdminSection(sectionId) {
-            adminTabs.forEach(t => t.classList.remove('tab-active'));
-            document.querySelector(`[data-section="${sectionId}"]`).classList.add('tab-active');
-            adminSections.forEach(section => {
-                if (section.id === sectionId) {
-                    section.classList.remove('hidden');
-                } else {
-                    section.classList.add('hidden');
-                }
-            });
-        }
 
-        adminTabs.forEach(tab => {
-            tab.addEventListener('click', function(e) {
-                e.preventDefault();
-                switchAdminSection(this.dataset.section);
-            });
-        });
 
         // Initialize the dashboard to show the overview section
         switchAdminSection('adminOverview');
@@ -697,13 +671,26 @@
         
         // Main function to switch tabs and load data
         function switchAdminSection(sectionId) {
+            console.log('🔹 switchAdminSection() called with sectionId:', sectionId);
+            
             adminTabs.forEach(t => t.classList.remove('tab-active'));
-            document.querySelector(`[data-section="${sectionId}"]`).classList.add('tab-active');
+            const targetTab = document.querySelector(`[data-section="${sectionId}"]`);
+            console.log('🔹 Target tab element:', targetTab);
+            
+            if (targetTab) {
+                targetTab.classList.add('tab-active');
+            } else {
+                console.warn('⚠️ No tab found with data-section:', sectionId);
+            }
             
             adminSections.forEach(section => {
                 section.classList.toggle('hidden', section.id !== sectionId);
+                if (section.id === sectionId) {
+                    console.log('🔹 Showing section:', section.id);
+                }
             });
             
+            console.log('🔹 Calling loadSectionData...');
             // Load data for the activated section
             loadSectionData(sectionId);
         }
@@ -725,64 +712,96 @@
      * @param {string} sectionId The ID of the section to load data for.
      */
     function loadSectionData(sectionId) {
+        console.log('🔹 loadSectionData() called with sectionId:', sectionId);
         switch(sectionId) {
             case 'manageNotices':
+                console.log('🔹 Loading manage notices data...');
                 fetchAndDisplayNotices();
                 break;
             case 'viewAllPayments':
+                console.log('🔹 Loading payments data...');
                 fetchAndDisplayPayments();
                 break;
             case 'manageUsers':
+                console.log('🔹 Loading users data...');
                 fetchAndDisplayUsers();
                 break;
             // Add cases for other sections that need to load data on view
+            default:
+                console.log('🔹 No specific data loading for section:', sectionId);
         }
     }
 
     // --- FETCH EXAMPLE 1: Loading and Displaying a List (Manage Notices) ---
     async function fetchAndDisplayNotices() {
+        console.log('🔹 fetchAndDisplayNotices() called');
         const tableBody = document.getElementById('noticesTableBody');
+        console.log('🔹 Table body element:', tableBody);
+        
         if (!tableBody) {
-            console.error('Table body with ID noticesTableBody not found');
+            console.error('❌ Table body with ID noticesTableBody not found');
             return;
         }
+        
+        console.log('🔹 Setting loading state...');
         tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4"><i class="fas fa-spinner fa-spin"></i> Loading notices...</td></tr>';
 
         try {
+            console.log('🔹 Making API call to /api/admin/notices...');
             const response = await fetchWithAuth('/api/admin/notices');
+            console.log('🔹 API response received:', response);
+            console.log('🔹 Response status:', response.status, 'OK:', response.ok);
+            
             if (!response.ok) throw new Error('Failed to fetch notices.');
+            
             const notices = await response.json();
+            console.log('🔹 Notices data:', notices);
+            console.log('🔹 Number of notices:', notices.length);
 
             tableBody.innerHTML = '';
             if (notices.length === 0) {
+                 console.log('🔹 No notices found, showing empty message');
                  tableBody.innerHTML = '<tr><td colspan="5" class="text-center p-4">No notices found.</td></tr>';
                  return;
             }
 
-            notices.forEach(notice => {
+            console.log('🔹 Rendering', notices.length, 'notices...');
+            notices.forEach((notice, index) => {
+                console.log(`🔹 Rendering notice ${index + 1}:`, notice);
+                
+                // Safe field extraction with null checks
+                const noticeId = notice.noticeId || 'N/A';
+                const postedAt = notice.postedAt || '';
+                const noticeType = notice.noticeType || 'GENERAL';
+                const title = notice.title || 'Untitled';
+                
+                // Format notice type safely
+                const formattedType = noticeType ? noticeType.charAt(0).toUpperCase() + noticeType.slice(1).toLowerCase() : 'General';
+                
                 const row = `
                     <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${notice.noticeId}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatNoticeDate(notice.postedAt)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${noticeId}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatNoticeDate(postedAt)}</td>
                         <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getNoticeTypeBadgeClass(notice.noticeType)}">
-                                ${notice.noticeType.charAt(0).toUpperCase() + notice.noticeType.slice(1)}
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getNoticeTypeBadgeClass(noticeType)}">
+                                ${formattedType}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-sm text-gray-900">${notice.title}</td>
+                        <td class="px-6 py-4 text-sm text-gray-900">${title}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                            <button onclick="editNoticeAction(${notice.noticeId})" class="text-blue-600 hover:text-blue-900 transition-colors">
+                            <button onclick="editNoticeAction(${noticeId})" class="text-blue-600 hover:text-blue-900 transition-colors">
                                 <i class="fas fa-edit"></i> Edit
                             </button>
-                            <button onclick="deleteNoticeAction(${notice.noticeId})" class="text-red-600 hover:text-red-900 transition-colors ml-2">
+                            <button onclick="deleteNoticeAction(${noticeId})" class="text-red-600 hover:text-red-900 transition-colors ml-2">
                                 <i class="fas fa-trash"></i> Delete
                             </button>
                         </td>
                     </tr>`;
                 tableBody.insertAdjacentHTML('beforeend', row);
             });
+            console.log('🔹 All notices rendered successfully');
         } catch (error) {
-            console.error('Error fetching notices:', error);
+            console.error('❌ Error fetching notices:', error);
             tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-red-500"><i class="fas fa-exclamation-triangle"></i> Error loading notices: ${error.message}</td></tr>`;
         }
     }
@@ -790,26 +809,30 @@
     // Helper functions for notice display
     function formatNoticeDate(dateString) {
         try {
+            if (!dateString) return 'No date';
             const date = new Date(dateString);
+            if (isNaN(date.getTime())) return 'Invalid date';
             return date.toLocaleDateString('en-GB', {
                 day: '2-digit',
                 month: '2-digit',
                 year: 'numeric'
             });
         } catch (error) {
-            return dateString; // Return original if formatting fails
+            return dateString || 'No date'; // Return original if formatting fails
         }
     }
 
     function getNoticeTypeBadgeClass(type) {
         const classes = {
-            general: 'bg-gray-100 text-gray-800',
-            fee: 'bg-green-100 text-green-800',
-            exam: 'bg-red-100 text-red-800',
-            academic: 'bg-blue-100 text-blue-800',
-            hostel: 'bg-purple-100 text-purple-800'
+            GENERAL: 'bg-gray-100 text-gray-800',
+            FEE: 'bg-green-100 text-green-800',
+            EXAM: 'bg-red-100 text-red-800',
+            ACADEMIC: 'bg-blue-100 text-blue-800',
+            HOSTEL: 'bg-purple-100 text-purple-800'
         };
-        return classes[type] || classes.general;
+        // Handle both uppercase and lowercase for backward compatibility
+        const upperType = type ? type.toString().toUpperCase() : 'GENERAL';
+        return classes[upperType] || classes.GENERAL;
     }
 
     // Edit notice functionality
@@ -824,10 +847,17 @@
             
             // Populate the edit form
             document.getElementById('editNoticeId').value = notice.noticeId;
-            document.getElementById('editNoticeTitle').value = notice.title;
-            document.getElementById('editNoticeType').value = notice.noticeType;
-            document.getElementById('editNoticeContent').value = notice.content;
-            document.getElementById('editNoticeDate').value = notice.postedAt.split('T')[0];
+            document.getElementById('editNoticeTitle').value = notice.title || '';
+            document.getElementById('editNoticeType').value = notice.noticeType || '';
+            document.getElementById('editNoticeContent').value = notice.content || '';
+            
+            // Handle date formatting safely
+            if (notice.postedAt) {
+                const dateStr = notice.postedAt.includes('T') ? notice.postedAt.split('T')[0] : notice.postedAt;
+                document.getElementById('editNoticeDate').value = dateStr;
+            } else {
+                document.getElementById('editNoticeDate').value = '';
+            }
             
             // Show the modal
             document.getElementById('editNoticeModal').classList.remove('hidden');
@@ -1275,8 +1305,43 @@ if (addOfficerForm) {
     });
 }
 
+// Load halls for Add Hall Fee form
+async function loadHallsForFeeForm() {
+    const hallSelect = document.getElementById('hallId');
+    if (!hallSelect) return;
+    
+    try {
+        const response = await fetchWithAuth('/api/admin/halls');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const halls = await response.json();
+        
+        // Clear loading option
+        hallSelect.innerHTML = '<option value="">Select Hall</option>';
+        
+        // Add all halls from database
+        halls.forEach(hall => {
+            const option = document.createElement('option');
+            option.value = hall.hallID;
+            option.textContent = hall.hallName;
+            hallSelect.appendChild(option);
+        });
+        
+        console.log(`Loaded ${halls.length} halls for fee form`);
+        
+    } catch (error) {
+        console.error('Error loading halls for fee form:', error);
+        hallSelect.innerHTML = '<option value="">Error loading halls</option>';
+    }
+}
+
 // Logout functionality
 document.addEventListener('DOMContentLoaded', function() {
+    // Load halls for Add Hall Fee form
+    loadHallsForFeeForm();
+    
     // Handle edit notice form submission
     const editForm = document.getElementById('editNoticeForm');
     if (editForm) {
@@ -1296,6 +1361,9 @@ document.addEventListener('DOMContentLoaded', function() {
             try {
                 const response = await fetchWithAuth(`/api/admin/notices/${noticeId}`, {
                     method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify(noticeData)
                 });
                 

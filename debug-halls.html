@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Halls</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { background: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Debug Halls in Database</h1>
+    
+    <div>
+        <button class="btn" onclick="checkAuth()">Check Authentication</button>
+        <button class="btn" onclick="fetchHalls()">Fetch All Halls</button>
+        <button class="btn" onclick="createMissingHalls()">Create Missing Halls</button>
+    </div>
+
+    <div id="authStatus"></div>
+    <div id="hallsData"></div>
+
+    <script src="frontendcuet/js/auth.js"></script>
+    <script>
+        function checkAuth() {
+            const user = getCurrentUser();
+            const authDiv = document.getElementById('authStatus');
+            authDiv.innerHTML = `
+                <h3>Authentication Status:</h3>
+                <p><strong>Token:</strong> ${user.token ? '✅ Present' : '❌ Missing'}</p>
+                <p><strong>Role:</strong> ${user.userRole}</p>
+                <p><strong>Email:</strong> ${user.userEmail}</p>
+            `;
+        }
+
+        async function fetchHalls() {
+            const hallsDiv = document.getElementById('hallsData');
+            hallsDiv.innerHTML = '<p>Fetching halls...</p>';
+            
+            try {
+                const response = await fetchWithAuth('/api/admin/halls');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                
+                const halls = await response.json();
+                console.log('Halls data:', halls);
+                
+                let hallsTable = `
+                    <h3>Current Halls in Database (${halls.length} total):</h3>
+                    <table>
+                        <tr>
+                            <th>Hall ID</th>
+                            <th>Hall Name</th>
+                            <th>Capacity</th>
+                            <th>Admin ID</th>
+                        </tr>
+                `;
+                
+                halls.forEach(hall => {
+                    hallsTable += `
+                        <tr>
+                            <td>${hall.hallID}</td>
+                            <td>${hall.hallName}</td>
+                            <td>${hall.capacity}</td>
+                            <td>${hall.admin ? hall.admin.adminId : 'N/A'}</td>
+                        </tr>
+                    `;
+                });
+                
+                hallsTable += '</table>';
+                
+                // Show expected halls
+                const expectedHalls = [
+                    "Dr. Qudrat-e-Khuda Hall",
+                    "Shahid Tareq Hall", 
+                    "Kazi Nazrul Islam Hall",
+                    "Moktijudda Hall",
+                    "Shahid Abu Sayed Hall",
+                    "Sofia Kamal Hall",
+                    "Shahid Mohammad Shah Hall",
+                    "Begum Shamsun Nahar Hall"
+                ];
+                
+                const currentHallNames = halls.map(h => h.hallName);
+                const missingHalls = expectedHalls.filter(name => !currentHallNames.includes(name));
+                
+                if (missingHalls.length > 0) {
+                    hallsTable += `
+                        <h3 class="error">Missing Halls (${missingHalls.length}):</h3>
+                        <ul>
+                            ${missingHalls.map(name => `<li>${name}</li>`).join('')}
+                        </ul>
+                    `;
+                }
+                
+                hallsDiv.innerHTML = hallsTable;
+                
+            } catch (error) {
+                console.error('Error fetching halls:', error);
+                hallsDiv.innerHTML = `<p class="error">Error fetching halls: ${error.message}</p>`;
+            }
+        }
+
+        async function createMissingHalls() {
+            const hallsDiv = document.getElementById('hallsData');
+            hallsDiv.innerHTML = '<p>Creating missing halls...</p>';
+            
+            // This would require a backend endpoint to recreate halls
+            // For now, let's just show what should be done
+            hallsDiv.innerHTML = `
+                <h3>To Fix Missing Halls:</h3>
+                <p>You need to either:</p>
+                <ol>
+                    <li><strong>Restart the application</strong> - This will run the DataInitializer again</li>
+                    <li><strong>Manually insert halls</strong> - Add them directly to the database</li>
+                    <li><strong>Create a fix endpoint</strong> - Add an admin endpoint to recreate halls</li>
+                </ol>
+                <p>The DataInitializer should create 8 halls but only created 5. Check the application logs for errors.</p>
+            `;
+        }
+    </script>
+</body>
+</html>

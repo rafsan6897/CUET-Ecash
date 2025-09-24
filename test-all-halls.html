@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Hall Loading in All Forms</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .test-section { border: 1px solid #ddd; margin: 20px 0; padding: 15px; border-radius: 5px; }
+        .test-section h3 { margin-top: 0; color: #333; }
+        select { width: 100%; padding: 8px; margin: 10px 0; }
+        button { background: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 3px; cursor: pointer; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Test Hall Loading in All Forms</h1>
+    
+    <div class="test-section">
+        <h3>1. Student Signup Hall Selection</h3>
+        <select id="signupHallSelect">
+            <option value="">Loading halls...</option>
+        </select>
+        <div id="signupStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. Admin Payment Filter Hall Selection</h3>
+        <select id="paymentHallFilter">
+            <option value="">Loading halls...</option>
+        </select>
+        <div id="paymentStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. Add Hall Fee Form Hall Selection</h3>
+        <select id="feeHallSelect">
+            <option value="">Loading halls...</option>
+        </select>
+        <div id="feeStatus"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Hall API Response</h3>
+        <button onclick="testHallsAPI()">Test /api/test/halls</button>
+        <div id="apiResults"></div>
+    </div>
+
+    <script src="frontendcuet/js/auth.js"></script>
+    <script>
+        // Test all hall loading scenarios
+        document.addEventListener('DOMContentLoaded', async function() {
+            await testSignupHalls();
+            await testPaymentFilterHalls();
+            await testFeeHalls();
+        });
+
+        async function testSignupHalls() {
+            const select = document.getElementById('signupHallSelect');
+            const status = document.getElementById('signupStatus');
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/test/halls');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                
+                const halls = await response.json();
+                select.innerHTML = '<option value="">Select Hall</option>' + 
+                    halls.map(hall => `<option value="${hall.hallID}">${hall.hallName}</option>`).join('');
+                
+                status.innerHTML = `<span class="success">✅ Loaded ${halls.length} halls for student signup</span>`;
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testPaymentFilterHalls() {
+            const select = document.getElementById('paymentHallFilter');
+            const status = document.getElementById('paymentStatus');
+            
+            try {
+                const response = await fetchWithAuth('/api/admin/halls');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                
+                const halls = await response.json();
+                select.innerHTML = '<option value="">All Halls</option>' + 
+                    halls.map(hall => `<option value="${hall.hallID}">${hall.hallName}</option>`).join('');
+                
+                status.innerHTML = `<span class="success">✅ Loaded ${halls.length} halls for payment filter</span>`;
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message} (Need to login first)</span>`;
+            }
+        }
+
+        async function testFeeHalls() {
+            const select = document.getElementById('feeHallSelect');
+            const status = document.getElementById('feeStatus');
+            
+            try {
+                const response = await fetchWithAuth('/api/admin/halls');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                
+                const halls = await response.json();
+                select.innerHTML = '<option value="">Select Hall</option>' + 
+                    halls.map(hall => `<option value="${hall.hallID}">${hall.hallName}</option>`).join('');
+                
+                status.innerHTML = `<span class="success">✅ Loaded ${halls.length} halls for fee management</span>`;
+            } catch (error) {
+                status.innerHTML = `<span class="error">❌ Error: ${error.message} (Need to login first)</span>`;
+            }
+        }
+
+        async function testHallsAPI() {
+            const results = document.getElementById('apiResults');
+            results.innerHTML = '<p>Testing API...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/test/halls');
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                
+                const halls = await response.json();
+                
+                let html = `<h4>API Response (${halls.length} halls):</h4><ul>`;
+                halls.forEach(hall => {
+                    html += `<li><strong>ID ${hall.hallID}:</strong> ${hall.hallName} (Capacity: ${hall.capacity})</li>`;
+                });
+                html += '</ul>';
+                
+                results.innerHTML = html;
+                
+            } catch (error) {
+                results.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Manage Notices</title>
+</head>
+<body>
+    <h1>Debug Manage Notices Functionality</h1>
+    
+    <div>
+        <h2>1. Test Authentication</h2>
+        <button onclick="testAuth()">Check Auth Status</button>
+        <div id="authResults"></div>
+    </div>
+
+    <div>
+        <h2>2. Test Notices API</h2>
+        <button onclick="testNoticesAPI()">Test GET /api/admin/notices</button>
+        <div id="apiResults"></div>
+    </div>
+
+    <div>
+        <h2>3. Test Table Element</h2>
+        <button onclick="testTableElement()">Test Table Body Element</button>
+        <table>
+            <tbody id="noticesTableBody">
+                <tr><td>Test row</td></tr>
+            </tbody>
+        </table>
+        <div id="tableResults"></div>
+    </div>
+
+    <script src="frontendcuet/js/auth.js"></script>
+    <script>
+        function testAuth() {
+            const user = getCurrentUser();
+            const results = document.getElementById('authResults');
+            results.innerHTML = `
+                <p><strong>Token:</strong> ${user.token ? 'Present (length: ' + user.token.length + ')' : 'Missing'}</p>
+                <p><strong>Role:</strong> ${user.userRole}</p>
+                <p><strong>Email:</strong> ${user.userEmail}</p>
+                <p><strong>Name:</strong> ${user.userName}</p>
+                <p><strong>Authenticated:</strong> ${isAuthenticated()}</p>
+            `;
+        }
+
+        async function testNoticesAPI() {
+            const results = document.getElementById('apiResults');
+            results.innerHTML = '<p>Testing API...</p>';
+            
+            try {
+                console.log('🔹 Testing fetchWithAuth...');
+                const response = await fetchWithAuth('/api/admin/notices');
+                console.log('🔹 Response received:', response);
+                console.log('🔹 Response status:', response.status);
+                console.log('🔹 Response ok:', response.ok);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${response.statusText} - ${errorText}`);
+                }
+                
+                const notices = await response.json();
+                console.log('🔹 Notices parsed:', notices);
+                
+                results.innerHTML = `
+                    <p><strong>Status:</strong> ✅ SUCCESS</p>
+                    <p><strong>Count:</strong> ${notices.length}</p>
+                    <p><strong>Data:</strong></p>
+                    <pre style="background: #f0f0f0; padding: 10px; border-radius: 5px; overflow-x: auto;">${JSON.stringify(notices, null, 2)}</pre>
+                `;
+            } catch (error) {
+                console.error('🔹 API test error:', error);
+                results.innerHTML = `
+                    <p><strong>Status:</strong> ❌ ERROR</p>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        }
+
+        function testTableElement() {
+            const results = document.getElementById('tableResults');
+            const tableBody = document.getElementById('noticesTableBody');
+            
+            if (!tableBody) {
+                results.innerHTML = '<p>❌ Table body element not found!</p>';
+                return;
+            }
+            
+            results.innerHTML = `
+                <p>✅ Table body element found!</p>
+                <p><strong>Element ID:</strong> ${tableBody.id}</p>
+                <p><strong>Tag Name:</strong> ${tableBody.tagName}</p>
+                <p><strong>Children Count:</strong> ${tableBody.children.length}</p>
+            `;
+            
+            // Test updating the table
+            tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 10px;"><i class="fas fa-spinner fa-spin"></i> Loading test...</td></tr>';
+            
+            setTimeout(() => {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td>TEST123</td>
+                        <td>2025-09-24</td>
+                        <td>GENERAL</td>
+                        <td>Test Notice Title</td>
+                        <td>Actions</td>
+                    </tr>
+                `;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

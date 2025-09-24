@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Admin Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="email"], input[type="password"] { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Quick Admin Login</h1>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="email">Admin Email:</label>
+            <input type="email" id="email" value="admin@cuet.ac.bd" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" value="admin123" required>
+        </div>
+        <button type="submit">Login</button>
+    </form>
+    
+    <div id="result"></div>
+
+    <div style="margin-top: 30px;">
+        <h3>Quick Actions:</h3>
+        <button onclick="window.location.href='frontendcuet/admindashboard.html'">Go to Admin Dashboard</button>
+        <button onclick="checkCurrentAuth()">Check Current Auth</button>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '<p>Logging in...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Login failed: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                console.log('Login response:', data);
+
+                // Store authentication data
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.userName);
+                localStorage.setItem('userRole', data.userRole);
+                localStorage.setItem('userEmail', email);
+
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>Login Successful!</h3>
+                        <p><strong>Name:</strong> ${data.userName}</p>
+                        <p><strong>Role:</strong> ${data.userRole}</p>
+                        <p><strong>Token:</strong> ${data.token.substring(0, 20)}...</p>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>Login Failed</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        });
+
+        function checkCurrentAuth() {
+            const token = localStorage.getItem('token');
+            const userName = localStorage.getItem('userName');
+            const userRole = localStorage.getItem('userRole');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="result ${token ? 'success' : 'error'}">
+                    <h3>Current Authentication Status</h3>
+                    <p><strong>Token:</strong> ${token ? 'Present (' + token.length + ' chars)' : 'Missing'}</p>
+                    <p><strong>Name:</strong> ${userName || 'Not set'}</p>
+                    <p><strong>Role:</strong> ${userRole || 'Not set'}</p>
+                    <p><strong>Email:</strong> ${userEmail || 'Not set'}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
