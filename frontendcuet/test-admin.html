@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Test Panel - CUET E-Cash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .section h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .success {
+            color: green;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .error {
+            color: red;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .info {
+            color: #0c5460;
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .token-display {
+            word-break: break-all;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Admin Test Panel - CUET E-Cash</h1>
+        <p><strong>Status:</strong> This is a test interface to verify admin functionality without authentication barriers.</p>
+
+        <!-- Step 1: Login -->
+        <div class="section">
+            <h2>Step 1: Admin Login</h2>
+            <div class="form-group">
+                <label for="loginEmail">Email:</label>
+                <input type="email" id="loginEmail" value="admin@cuet.ac.bd" placeholder="Enter admin email">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" value="admin123" placeholder="Enter password">
+            </div>
+            <button onclick="adminLogin()">🔑 Login</button>
+            <div id="loginResult"></div>
+            <div id="tokenDisplay"></div>
+        </div>
+
+        <!-- Step 2: Test Simple Notice Creation -->
+        <div class="section">
+            <h2>Step 2: Test Simple Notice (No Auth Required)</h2>
+            <div class="form-group">
+                <label for="simpleTitle">Notice Title:</label>
+                <input type="text" id="simpleTitle" value="Test Notice - No Auth" placeholder="Enter notice title">
+            </div>
+            <div class="form-group">
+                <label for="simpleContent">Notice Content:</label>
+                <textarea id="simpleContent" placeholder="Enter notice content">This is a test notice created without authentication to verify the backend functionality works properly.</textarea>
+            </div>
+            <button onclick="createSimpleNotice()">📝 Create Simple Notice</button>
+            <div id="simpleResult"></div>
+        </div>
+
+        <!-- Step 3: Test Full Notice Creation -->
+        <div class="section">
+            <h2>Step 3: Test Full Notice (With Auth)</h2>
+            <p class="info">🔒 This requires login token from Step 1</p>
+            <div class="form-group">
+                <label for="fullTitle">Notice Title:</label>
+                <input type="text" id="fullTitle" value="Official Admin Notice" placeholder="Enter notice title">
+            </div>
+            <div class="form-group">
+                <label for="fullContent">Notice Content:</label>
+                <textarea id="fullContent" placeholder="Enter notice content">This is an official notice created through the full authentication system using JWT tokens.</textarea>
+            </div>
+            <div class="form-group">
+                <label for="noticeType">Notice Type:</label>
+                <input type="text" id="noticeType" value="ADMIN" placeholder="Enter notice type (e.g., ADMIN, URGENT)">
+            </div>
+            <button onclick="createFullNotice()">🔐 Create Full Notice</button>
+            <div id="fullResult"></div>
+        </div>
+
+        <!-- Step 4: Test API Connection -->
+        <div class="section">
+            <h2>Step 4: Test Server Connection</h2>
+            <button onclick="testConnection()">📡 Test Server Connection</button>
+            <div id="connectionResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        let authToken = '';
+
+        // Step 1: Admin Login
+        async function adminLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const resultDiv = document.getElementById('loginResult');
+            const tokenDiv = document.getElementById('tokenDisplay');
+
+            resultDiv.innerHTML = '<div class="info">🔄 Logging in...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    resultDiv.innerHTML = `<div class="success">✅ Login successful! Role: ${data.role}</div>`;
+                    tokenDiv.innerHTML = `<div class="token-display"><strong>JWT Token:</strong><br>${authToken}</div>`;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `<div class="error">❌ Login failed: ${error}</div>`;
+                    tokenDiv.innerHTML = '';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+                tokenDiv.innerHTML = '';
+            }
+        }
+
+        // Step 2: Create Simple Notice (No Auth)
+        async function createSimpleNotice() {
+            const title = document.getElementById('simpleTitle').value;
+            const content = document.getElementById('simpleContent').value;
+            const resultDiv = document.getElementById('simpleResult');
+
+            resultDiv.innerHTML = '<div class="info">🔄 Creating simple notice...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/test/notice-simple`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        title: title,
+                        content: content
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.text();
+                    resultDiv.innerHTML = `<div class="success">✅ Simple notice created successfully!<br>Response: ${data}</div>`;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `<div class="error">❌ Failed to create simple notice: ${error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        // Step 3: Create Full Notice (With Auth)
+        async function createFullNotice() {
+            if (!authToken) {
+                document.getElementById('fullResult').innerHTML = '<div class="error">❌ Please login first (Step 1)</div>';
+                return;
+            }
+
+            const title = document.getElementById('fullTitle').value;
+            const content = document.getElementById('fullContent').value;
+            const type = document.getElementById('noticeType').value;
+            const resultDiv = document.getElementById('fullResult');
+
+            resultDiv.innerHTML = '<div class="info">🔄 Creating full notice...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/notices`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        title: title,
+                        content: content,
+                        noticeType: type
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Full notice created successfully!<br>Notice ID: ${data.noticeId}<br>Posted at: ${data.postedAt}</div>`;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `<div class="error">❌ Failed to create full notice: ${error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        // Step 4: Test Connection
+        async function testConnection() {
+            const resultDiv = document.getElementById('connectionResult');
+            resultDiv.innerHTML = '<div class="info">🔄 Testing connection...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/test/ping`, {
+                    method: 'GET'
+                });
+
+                if (response.ok) {
+                    const data = await response.text();
+                    resultDiv.innerHTML = `<div class="success">✅ Server connection successful!<br>Response: ${data}</div>`;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `<div class="error">❌ Connection failed: ${error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}<br>Make sure the server is running on port 8080</div>`;
+            }
+        }
+
+        // Auto-test on page load
+        window.onload = function() {
+            console.log('Test Admin Panel loaded');
+            console.log('Backend should be running on: ' + API_BASE);
+        };
+    </script>
+</body>
+</html>

@@ -5,7 +5,7 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "examapproval")
+@Table(name = "exam_approval")
 @Data
 public class ExamApproval {
     @Id

@@ -37,6 +37,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/student/debug/**").permitAll() // Debug endpoints for testing
                 .requestMatchers("/static/**", "/*.html", "/*.js", "/*.css", "/*.png", "/*.jpg", "/*.ico").permitAll()
                 .requestMatchers("/frontendcuet/**").permitAll() // Allow frontend directory access
+                .requestMatchers("/", "/index.html", "/loginpage.html", "/admindashboard.html").permitAll() // Explicitly allow HTML pages
                 .requestMatchers("/api/admin/**").hasRole("Admin")
                 .requestMatchers("/api/officer/**").hasRole("Officer")
                 .requestMatchers("/api/student/**").hasRole("Student")

@@ -27,11 +27,19 @@ public class NoticeService {
     private UserRepository userRepository;
 
     public Notice createNotice(NoticeRequestDto noticeDto, String adminEmail) {
+        System.out.println("🔹 NoticeService.createNotice called");
+        System.out.println("🔹 Admin email: " + adminEmail);
+        System.out.println("🔹 Notice DTO: " + noticeDto);
+        
         User adminUser = userRepository.findByEmail(adminEmail)
                 .orElseThrow(() -> new RuntimeException("Admin not found"));
         
+        System.out.println("🔹 Admin user found: " + adminUser.getEmail());
+        
         Admin admin = adminRepository.findByUser(adminUser)
                 .orElseThrow(() -> new RuntimeException("Admin profile not found"));
+
+        System.out.println("🔹 Admin profile found: " + admin.getAdminID());
 
         Notice notice = new Notice();
         notice.setTitle(noticeDto.getTitle());
@@ -50,7 +58,11 @@ public class NoticeService {
             notice.setPostedAt(LocalDateTime.now());
         }
 
-        return noticeRepository.save(notice);
+        System.out.println("🔹 About to save notice: " + notice.getTitle());
+        Notice saved = noticeRepository.save(notice);
+        System.out.println("🔹 Notice saved successfully with ID: " + saved.getNoticeId());
+        
+        return saved;
     }
 
     public List<Notice> getAllNotices() {

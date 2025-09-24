@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "Hall")
+@Table(name = "hall")
 public class Hall {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

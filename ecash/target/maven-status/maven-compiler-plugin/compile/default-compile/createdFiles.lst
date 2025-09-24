@@ -51,6 +51,7 @@ com\cuetecash\repository\ExamApprovalRepository.class
 com\cuetecash\controller\TestController.class
 com\cuetecash\model\Hall.class
 com\cuetecash\dto\AuthResponse.class
+com\cuetecash\controller\SimpleTestController.class
 com\cuetecash\security\MyUserDetailsService.class
 com\cuetecash\model\FeeStructure$FeeType.class
 com\cuetecash\model\Payment$PaymentMethod.class

@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Data
 @NoArgsConstructor
-@Table(name = "User") // To match your CREATE TABLE statement
+@Table(name = "user") // To match the actual table created by Hibernate
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

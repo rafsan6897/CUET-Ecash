@@ -86,9 +86,16 @@ public class AdminController {
     public ResponseEntity<?> postNotice(@Valid @RequestBody NoticeRequestDto noticeDto,
                                       @AuthenticationPrincipal UserDetails userDetails) {
         try {
-            noticeService.createNotice(noticeDto, userDetails.getUsername());
+            System.out.println("🔹 POST /api/admin/notices called");
+            System.out.println("🔹 User: " + (userDetails != null ? userDetails.getUsername() : "null"));
+            System.out.println("🔹 Notice data: " + noticeDto);
+            
+            Notice savedNotice = noticeService.createNotice(noticeDto, userDetails.getUsername());
+            System.out.println("🔹 Notice saved with ID: " + savedNotice.getNoticeId());
             return ResponseEntity.ok("Notice posted successfully!");
         } catch (Exception e) {
+            System.out.println("🔹 Error posting notice: " + e.getMessage());
+            e.printStackTrace();
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }

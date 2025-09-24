@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Entity
 @Data
-@Table(name = "FeeStructure")
+@Table(name = "fee_structure")
 public class FeeStructure {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
